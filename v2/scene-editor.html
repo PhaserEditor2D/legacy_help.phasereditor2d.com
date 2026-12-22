@@ -1,0 +1,937 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-67206336-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-67206336-2');
+</script>
+
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>7   Scene Editor &mdash; Phaser Editor Help</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="_static/logo.png"/>
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  
+
+  
+
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="genindex.html"/>
+        <link rel="search" title="Search" href="search.html"/>
+    <link rel="top" title="Phaser Editor Help" href="index.html"/>
+        <link rel="next" title="8   Code Editors" href="code-editors.html"/>
+        <link rel="prev" title="6   Animations Editor" href="animations-editor.html"/> 
+
+  
+  <script src="_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="index.html" class="icon icon-home"> Phaser Editor 2D
+          
+
+          
+            <img src="_static/logo.png" class="logo" />
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                2.1.7
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">1&nbsp;&nbsp;&nbsp;Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">2&nbsp;&nbsp;&nbsp;First Steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workbench.html">3&nbsp;&nbsp;&nbsp;Workbench</a></li>
+<li class="toctree-l1"><a class="reference internal" href="texture-packer-editor.html">4&nbsp;&nbsp;&nbsp;Texture Packer Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asset-pack-editor.html">5&nbsp;&nbsp;&nbsp;Asset Pack Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="animations-editor.html">6&nbsp;&nbsp;&nbsp;Animations Editor</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">7&nbsp;&nbsp;&nbsp;Scene Editor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#create-a-new-scene-file">7.1&nbsp;&nbsp;&nbsp;Create a new Scene file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-objects-to-the-scene">7.2&nbsp;&nbsp;&nbsp;Adding objects to the scene</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#adding-objects-from-the-blocks-view">7.2.1&nbsp;&nbsp;&nbsp;Adding objects from the Blocks view</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#adding-objects-from-the-assets-view">7.2.2&nbsp;&nbsp;&nbsp;Adding objects from the Assets view</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#supported-object-types">7.3&nbsp;&nbsp;&nbsp;Supported object types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#common-properties">7.3.1&nbsp;&nbsp;&nbsp;Common properties</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#variable-properties-section">Variable properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#editor-properties-section">Editor properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#game-object-properties-section">Game Object properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transform-properties-section">Transform properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#origin-properties-section">Origin properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#flip-properties-section">Flip properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scroll-factor-properties-section">Scroll Factor properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tint-properties-section">Tint properties section</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#image">7.3.2&nbsp;&nbsp;&nbsp;Image</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#texture-properties-section">Texture properties section</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#sprite">7.3.3&nbsp;&nbsp;&nbsp;Sprite</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#animations-properties-section">Animations properties section</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#tile-sprite">7.3.4&nbsp;&nbsp;&nbsp;Tile Sprite</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tile-sprite-properties-section">Tile Sprite properties section</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#bitmap-text">7.3.5&nbsp;&nbsp;&nbsp;Bitmap Text</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#text-properties-section">Text properties section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#bitmap-text-properties-section">Bitmap Text properties section</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#text">7.3.6&nbsp;&nbsp;&nbsp;Text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#group">7.3.7&nbsp;&nbsp;&nbsp;Group</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#morphing-objects-to-a-different-type">7.3.8&nbsp;&nbsp;&nbsp;Morphing objects to a different type</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#making-reusable-objects">7.3.9&nbsp;&nbsp;&nbsp;Making reusable objects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scene-properties">7.4&nbsp;&nbsp;&nbsp;Scene properties</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#snapping-properties-section">7.4.1&nbsp;&nbsp;&nbsp;Snapping properties section</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#display-properties-section">7.4.2&nbsp;&nbsp;&nbsp;Display properties section</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#compiler-properties-section">7.4.3&nbsp;&nbsp;&nbsp;Compiler properties section</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#webview-properties-section">7.4.4&nbsp;&nbsp;&nbsp;WebView properties section</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scene-compiler">7.5&nbsp;&nbsp;&nbsp;Scene Compiler</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scene-editor-preferences">7.6&nbsp;&nbsp;&nbsp;Scene Editor preferences</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#scene-renderer-preferences">7.6.1&nbsp;&nbsp;&nbsp;Scene renderer preferences</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scene-editor-toolbar">7.7&nbsp;&nbsp;&nbsp;Scene Editor toolbar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#blocks-view">7.8&nbsp;&nbsp;&nbsp;Blocks view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#outline-view">7.9&nbsp;&nbsp;&nbsp;Outline view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#keyboard-shortcuts">7.10&nbsp;&nbsp;&nbsp;Keyboard shortcuts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="code-editors.html">8&nbsp;&nbsp;&nbsp;Code Editors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="phaser-labs.html">9&nbsp;&nbsp;&nbsp;Phaser Labs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="misc.html">10&nbsp;&nbsp;&nbsp;Miscellaneous</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Phaser Editor 2D</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html">Docs</a> &raquo;</li>
+        
+      <li>7&nbsp;&nbsp;&nbsp;Scene Editor</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">Read the documentation of the latest major version of Phaser Editor 2D <a class="reference external" href="https://help.phasereditor2d.com">here</a>.</p>
+</div>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">This documentation is in construction.</p>
+</div>
+<div class="section" id="scene-editor">
+<h1>7&nbsp;&nbsp;&nbsp;Scene Editor<a class="headerlink" href="#scene-editor" title="Permalink to this headline">¶</a></h1>
+<p>The <a class="reference external" href="scene-editor.html">Scene Editor</a> is the most important editor of the IDE. As its name suggests, this editor provides visual tools to create scenes (or levels).</p>
+<img alt="Scene Editor screenshot." src="_images/scene-editor-screenshot.png" />
+<p>The <a class="reference external" href="scene-editor.html">Scene Editor</a> is pretty similar to other scene makers in the market, it has common and particular features. Maybe the most relevant difference is that this editor <a class="reference external" href="#scene-compiler">compiles the scene</a> into readable <a class="reference external" href="https://phaser.io">Phaser</a> code.</p>
+<p><a class="reference external" href="https://phaser.io">Phaser</a> provides support for certain file formats like the <a class="reference external" href="asset-pack-editor.html">asset pack</a> and the <a class="reference external" href="animations-editor.html">sprite animations</a>, but it lacks a full-feature Scene file format suitable for level editors. And maybe it should be that way because <a class="reference external" href="https://phaser.io">Phaser</a> is a framework and you may use it in very different ways and very different context.</p>
+<p>So, how can we develop a scene editor? We know we need to save the scene in a custom format. We have two main options:</p>
+<ol class="arabic simple">
+<li>We can create a custom runtime, or plugin, to load the scene files in the game and create the objects in the fly.</li>
+<li>We can create a scene compiler, that translates the custom scene file into <a class="reference external" href="https://phaser.io">Phaser</a> code.</li>
+</ol>
+<p>The second option plays much better with the <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> philosophy of being fully compatible with a vanilla <a class="reference external" href="https://phaser.io">Phaser</a> runtime. So this compiler gets a custom scene file and generates a clean, readable, hand-writing-like <a class="reference external" href="https://phaser.io">Phaser</a> code. Even this option has other advantages: it is very easy to debug the scene and know exactly how the objects are created.</p>
+<p>In the previous version of <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a>, we used custom scene renderers based on desktop UI toolkits, because of the lack of a <strong>Web View</strong> available in all the OS platforms. However, now the <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> provides better support for its <strong>Web View</strong> and we migrated the scene renderer to <a class="reference external" href="https://phaser.io">Phaser</a>. This means, what you see in the scene editor is what you get in the game because both are built with the same technology: <a class="reference external" href="https://phaser.io">Phaser</a>.</p>
+<div class="section" id="create-a-new-scene-file">
+<h2>7.1&nbsp;&nbsp;&nbsp;Create a new Scene file<a class="headerlink" href="#create-a-new-scene-file" title="Permalink to this headline">¶</a></h2>
+<p>The scene files (<code class="docutils literal notranslate"><span class="pre">*.scene</span></code>) are created using the <strong>New Scene File</strong> wizard. This wizard can be opened from the main menu: <em>File</em> → <em>New</em> → <em>Scene File</em>, or using the <a class="reference external" href="workbench.html#new-button">New button</a>.</p>
+<img alt="New Scene File." src="_images/scene-editor-new-file.png" />
+<p>The <strong>New Scene File</strong> wizard is divided into two steps:</p>
+<ol class="arabic simple">
+<li>Set the location and name of the new scene file.</li>
+<li>Select an <a class="reference external" href="asset-pack-editor.html#importing-javascript-files">asset pack file</a> to import the scene compiled code in the game. This is optional.</li>
+</ol>
+<img alt="New Scene File wizard, page 1." src="_images/scene-editor-new-wizard-1.png" />
+<img alt="New Scene File wizard, page 2." src="_images/scene-editor-new-wizard-2.png" />
+</div>
+<div class="section" id="adding-objects-to-the-scene">
+<h2>7.2&nbsp;&nbsp;&nbsp;Adding objects to the scene<a class="headerlink" href="#adding-objects-to-the-scene" title="Permalink to this headline">¶</a></h2>
+<p>When you activate the Scene Editor (open, select, focus on) the <a class="reference external" href="workbench.html#main-toolbar">main toolbar</a> shows a couple of buttons dedicated to the <a class="reference external" href="scene-editor.html">Scene Editor</a>. In the middle, there is the <strong>Add Object</strong> button.</p>
+<p>The <strong>Add Object</strong> button shows a menu with the object types supported by the <a class="reference external" href="scene-editor.html">Scene Editor</a>.</p>
+<img alt="The Add Object button." src="_images/scene-editor-add-button.png" />
+<p>Some objects typically use a resource. The <a class="reference internal" href="#image">Image</a>, <a class="reference internal" href="#sprite">Sprite</a> and <a class="reference internal" href="#tile-sprite">Tile Sprite</a> types use textures (images, atlas frames, sprite-sheet frames). The <a class="reference internal" href="#bitmap-text">Bitmap Text</a> uses a bitmap font. When you select to add any of these objects, the editor opens a dialog to select the asset needed by the object.</p>
+<img alt="Select the texture of a new object." src="_images/scene-editor-add-object-select-texture.png" />
+<p>Finally, the new object is added to the center of the scene:</p>
+<img alt="Added object." src="_images/scene-editor-add-object-done.png" />
+<p>When you select to add a <a class="reference internal" href="#text">Text</a> object, it does not open any dialog because it does not require any asset, the <a class="reference internal" href="#text">Text</a> object is created with a <code class="docutils literal notranslate"><span class="pre">New</span> <span class="pre">Text</span></code> value and added to the center of the scene.</p>
+<img alt="Added a Text object." src="_images/scene-editor-add-text.png" />
+<div class="section" id="adding-objects-from-the-blocks-view">
+<h3>7.2.1&nbsp;&nbsp;&nbsp;Adding objects from the Blocks view<a class="headerlink" href="#adding-objects-from-the-blocks-view" title="Permalink to this headline">¶</a></h3>
+<p>When the <a class="reference internal" href="#blocks-view">Blocks view</a> connects with the active <a class="reference external" href="scene-editor.html">Scene Editor</a>, it shows all the <a class="reference external" href="asset-pack-editor.html">file keys or file configurations</a> that you can use to create new objects.</p>
+<p>A new object is created when you drag a file key from the <a class="reference internal" href="#blocks-view">Blocks view</a> and drop it into the scene.</p>
+<p>Each type of file creates a particular type of object by default. However, once the object is created, <a class="reference external" href="#morphing-objects-to-a-different-type">you can morph it to another type</a>.</p>
+<table border="1" class="docutils">
+<colgroup>
+<col width="52%" />
+<col width="48%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Blocks element</th>
+<th class="head">Scene Object type</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td>Image key</td>
+<td><a class="reference internal" href="#image">Image</a></td>
+</tr>
+<tr class="row-odd"><td>Atlas frame key</td>
+<td><a class="reference internal" href="#image">Image</a></td>
+</tr>
+<tr class="row-even"><td>Sprite-sheet frame key</td>
+<td><a class="reference internal" href="#image">Image</a></td>
+</tr>
+<tr class="row-odd"><td>Animation key</td>
+<td><a class="reference internal" href="#sprite">Sprite</a></td>
+</tr>
+<tr class="row-even"><td>Bitmap Font key</td>
+<td><a class="reference internal" href="#bitmap-text">Bitmap Text</a></td>
+</tr>
+</tbody>
+</table>
+<img alt="Dropping an animation from the Blocks view." src="_images/scene-editor-drag-from-blocks-view.png" />
+<img alt="The new object is created with a Sprite type." src="_images/scene-editor-drag-from-blocks-view-done.png" />
+</div>
+<div class="section" id="adding-objects-from-the-assets-view">
+<h3>7.2.2&nbsp;&nbsp;&nbsp;Adding objects from the Assets view<a class="headerlink" href="#adding-objects-from-the-assets-view" title="Permalink to this headline">¶</a></h3>
+<p>The <a class="reference external" href="workbench.html#assets-view">Assets view</a> shows the files created by the <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> editors. In the case of the <a class="reference external" href="asset-pack-editor.html">Asset Pack files</a>, it also shows the file keys defined in the file.</p>
+<p>In the same way, you <a class="reference external" href="adding-objects-from-the-blocks-view">drop file keys from the Blocks view</a> into the scene, you can drag the file keys from the <a class="reference external" href="workbench.html#assets-view">Assets view</a> and drop them into the scene. Take a look at the previous section for more details on the kind of objects are created.</p>
+<img alt="Drag file keys from the Assets view." src="_images/scene-editor-drag-from-assets-view.png" />
+</div>
+</div>
+<div class="section" id="supported-object-types">
+<h2>7.3&nbsp;&nbsp;&nbsp;Supported object types<a class="headerlink" href="#supported-object-types" title="Permalink to this headline">¶</a></h2>
+<p>The <a class="reference external" href="scene-editor.html">Scene Editor</a> is in active development and only supports a very basic set of object types. Eventually, we should add more types and more properties. However, you can use an <a class="reference external" href="#making-reusable-objects">object factory</a> to create objects of any type, even your custom type.</p>
+<p>The list of supported object types is:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#image">Image</a></li>
+<li><a class="reference internal" href="#sprite">Sprite</a></li>
+<li><a class="reference internal" href="#tile-sprite">Tile Sprite</a></li>
+<li><a class="reference internal" href="#bitmap-text">Bitmap Text</a></li>
+<li><a class="reference internal" href="#text">Text</a></li>
+<li><a class="reference internal" href="#group">Group</a></li>
+</ul>
+<div class="section" id="common-properties">
+<h3>7.3.1&nbsp;&nbsp;&nbsp;Common properties<a class="headerlink" href="#common-properties" title="Permalink to this headline">¶</a></h3>
+<p>Like it is in the other editors of the IDE, the <a class="reference external" href="workbench.html#properties-view">Properties view</a> connects with the active <a class="reference external" href="scene-editor.html">Scene Editor</a> and show the properties of the objects selected in the scene or the <a class="reference internal" href="#outline-view">Outline view</a>.</p>
+<p>In the <a class="reference external" href="https://phaser.io">Phaser</a> API, the properties of the game object types are divided into dedicated classes in the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.html">Phaser.GameObjects.Components</a> namespace. So, an object type contains its properties and methods but also inherits a couple of “component” classes, like <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Transform.html">Phaser.GameObjects.Components.Transform</a> or <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html">Phaser.GameObjects.Components.Tint</a>.</p>
+<p>In the <a class="reference external" href="workbench.html#properties-view">Properties view</a> of the Scene Editor we split the properties more or less in the same way, each properties section is dedicated to a specific <a class="reference external" href="https://phaser.io">Phaser</a> game object component class. There is not a 100% match, there are sections dedicated only to <a class="reference external" href="scene-editor.html">Scene Editor</a>-properties or there are sections with a merge of <a class="reference external" href="https://phaser.io">Phaser</a> API properties and editor-properties.</p>
+<p>The editor-properties are not part of the <a class="reference external" href="https://phaser.io">Phaser</a> API and are needed by the editor to help create the scenes, but are not generated in the final code. They are design-time properties.</p>
+<p>In this chapter, we explain the properties that are common to the majority of the supported game object types.</p>
+<div class="section" id="variable-properties-section">
+<h4>Variable properties section<a class="headerlink" href="#variable-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>This section is used by the editor and the <a class="reference internal" href="#scene-compiler">scene compiler</a> to identify the object and provides certain operations.</p>
+<img alt="Variable section." src="_images/scene-editor-variable-section.png" />
+<ol class="arabic simple">
+<li>The <strong>generate property</strong> button. You can check or un-check it. By default, the <a class="reference internal" href="#scene-compiler">scene compiler</a> assign an object to a local variable, but if you set true this property, the object is assigned to an instance field. Do this when you need to get access to the object outside the <em>create</em> method.</li>
+<li>The <strong>go-to source</strong> button. Click it to open the JavaScript editor and scroll to the line where this object is created. If you enabled an <a class="reference external" href="code-editors.html#integration-with-external-editors">external editor</a> then it opens the external editor.</li>
+<li>The <strong>Var Name</strong> property is used by the <a class="reference internal" href="#scene-compiler">scene compiler</a> as the variable name and the <a class="reference internal" href="#outline-view">Outline view</a> use it as the label of the object.</li>
+</ol>
+<blockquote>
+<div><img alt="Variable name." src="_images/scene-editor-variable-section-var-name-property.png" />
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li>The same in <em>(1)</em>.</li>
+</ol>
+</div>
+<div class="section" id="editor-properties-section">
+<h4>Editor properties section<a class="headerlink" href="#editor-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>A section that contains properties and buttons that are not part of the <a class="reference external" href="https://phaser.io">Phaser</a> API but are used to provide certain functionalities of the editor.</p>
+<img alt="Editor section." src="_images/scene-editor-editor-section.png" />
+<ol class="arabic simple">
+<li>The <strong>Type</strong> property displays the <a class="reference external" href="#supported-object-types">type of the game object</a>. You can click the button <a class="reference external" href="#morphing-objects-to-a-different-type">to morph the object to another type</a>, which is an important feature.</li>
+</ol>
+<blockquote>
+<div><img alt="Type property." src="_images/scene-editor-editor-section-type-property.png" />
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li>The <strong>Transparency</strong> property. You can change its value to render the object in the editor with certain transparency, but it is not applied to the object in the game. Note it is not included in the generated code.</li>
+</ol>
+<blockquote>
+<div><img alt="Transparency property." src="_images/scene-editor-editor-section-transparency-property.png" />
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li>The <strong>Order</strong> buttons allow changing the order the objects are created in the scene, which is the same order they are rendered.</li>
+</ol>
+<blockquote>
+<div><img alt="The Order buttons." src="_images/scene-editor-editor-section-order.png" />
+<ol class="arabic simple">
+<li>Moves the object up in the order (or press <code class="docutils literal notranslate"><span class="pre">PageUp</span></code> key).</li>
+<li>Moves the object down in the order (or press <code class="docutils literal notranslate"><span class="pre">PageDown</span></code> key).</li>
+<li>Moves the object to the top of the order (or press <code class="docutils literal notranslate"><span class="pre">Home</span></code> key).</li>
+<li>Moves the object to the bottom of the order (or press <code class="docutils literal notranslate"><span class="pre">End</span></code> key).</li>
+</ol>
+<p>You can see in the <a class="reference internal" href="#outline-view">Outline view</a> the result of the ordering.</p>
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li>The <strong>Groups</strong> displays the groups that contain the object, and buttons to add or remove the object to the groups. A group (that is part of the <a class="reference external" href="https://phaser.io">Phaser</a> API, see <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Group.html">Phaser.Group</a> ) is a powerful resource in your hands. You can use it as an object pool or as an object classifier. In many <a class="reference external" href="https://phaser.io">Phaser</a> examples and games, you can see how the groups are used to apply common behavior to objects instead of creating custom types. <a class="reference external" href="#group">Read more about groups</a>.</li>
+</ol>
+<blockquote>
+<div><img alt="Groups property." src="_images/scene-editor-editor-section-group.png" />
+<ol class="arabic simple">
+<li>Lists the groups containing the object. One object could be added to many groups.</li>
+<li>A button to add the object to an existent group, or a new group.</li>
+</ol>
+<blockquote>
+<div><img alt="Add to group button." src="_images/scene-editor-editor-section-add-group-button.png" />
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li>A button to delete the object from one of its groups.</li>
+</ol>
+<blockquote>
+<div><img alt="Removes an object from a group." src="_images/scene-editor-editor-section-remove-from-group-button.png" />
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li>A button to select a specific group and see its content.</li>
+</ol>
+<blockquote>
+<div><img alt="Select group." src="_images/scene-editor-editor-section-select-group-button.png" />
+</div></blockquote>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li>The <strong>Snapping</strong> button is a shortcut to set the snapping value of the scene editor, using the size of the selected object. Many games use fixed-size images and the objects are placed in a grid. The snapping feature of the <a class="reference external" href="scene-editor.html">Scene Editor</a> helps to set a custom grid and place the objects quickly. See more in the <a class="reference internal" href="#snapping-properties-section">Snapping properties section</a>.</li>
+</ol>
+</div>
+<div class="section" id="game-object-properties-section">
+<h4>Game Object properties section<a class="headerlink" href="#game-object-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>The majority of the objects you add to the scene are a subtype of the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObject.html">Phaser.GameObjects.GameObject</a>. The <strong>Game Object</strong> section exposes properties of the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObject.html">GameObject</a> class and other properties that are not part of the <a class="reference external" href="https://phaser.io">Phaser</a> API but are used by the editor to provide more flexibility.</p>
+<img alt="Game Object section." src="_images/scene-editor-game-object-section.png" />
+<ol class="arabic simple">
+<li>The <strong>Active</strong> button. It sets On or Off the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObject.html#active__anchor">active</a> property.</li>
+<li>The <strong>Visible</strong> button. It sets On or Off the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Visible.html#visible__anchor">visible</a> property. If this button is set On, the object will be rendered in the editor with a certain transparency.</li>
+<li>The <strong>Name</strong> property. If it is selected, then the <strong>Var Name</strong> of the object will be used as <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObject.html#name__anchor">the name</a> too.</li>
+<li>The <strong>Factory</strong> property is not <a class="reference external" href="https://phaser.io">Phaser</a> API, it says to the <a class="reference internal" href="#scene-compiler">scene compiler</a> to use a different factory for the object. You can write the new factory name directly in the text-box or select one from the menu. Leaves it empty to use the default factory.</li>
+</ol>
+<blockquote>
+<div><div class="code highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="c1">// using the default factory &quot;sprite&quot;</span>
+<span class="kd">var</span> <span class="nx">gator</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">sprite</span><span class="p">(</span><span class="mf">560.0</span><span class="p">,</span> <span class="mf">144.0</span><span class="p">,</span> <span class="s2">&quot;atlas&quot;</span><span class="p">,</span> <span class="s2">&quot;gator-1&quot;</span><span class="p">);</span>
+
+<span class="c1">// using the custom factory &quot;gator&quot;</span>
+<span class="kd">var</span> <span class="nx">gator</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">gator</span><span class="p">(</span><span class="mf">560.0</span><span class="p">,</span> <span class="mf">144.0</span><span class="p">,</span> <span class="s2">&quot;atlas&quot;</span><span class="p">,</span> <span class="s2">&quot;gator-1&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<img alt="Game Object factory." src="_images/scene-editor-game-object-factory.png" />
+<p>Learn more about factories in the <a class="reference internal" href="#making-reusable-objects">Making reusable objects</a> section.</p>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li>The <strong>Factory R. Type</strong> property is not <a class="reference external" href="https://phaser.io">Phaser</a> API, you can use it together with the <strong>Factory</strong> property to create custom objects. When you use a custom factory, probably, the object returned by it is a custom type too, like <code class="docutils literal notranslate"><span class="pre">Player</span></code> or <code class="docutils literal notranslate"><span class="pre">Enemy</span></code>. You can use this property to set the return type of a custom factory. The variables that reference the object will be declared with the custom type and you will get access to all its properties and methods.</li>
+</ol>
+<blockquote>
+<div><p>In JavaScript, the code is generated like this:</p>
+<div class="code highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span> <span class="nx">gator</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">gator</span><span class="p">(</span><span class="mf">560.0</span><span class="p">,</span> <span class="mf">144.0</span><span class="p">,</span> <span class="s2">&quot;atlas&quot;</span><span class="p">,</span> <span class="s2">&quot;gator-1&quot;</span><span class="p">);</span>
+<span class="cm">/** @type {Gator} */</span>
+<span class="k">this</span><span class="p">.</span><span class="nx">fGator</span> <span class="o">=</span> <span class="nx">gator</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Note that, if an instance property is generated for the object (<code class="docutils literal notranslate"><span class="pre">fGator</span></code>), then it is annotated with the <code class="docutils literal notranslate"><span class="pre">Gator</span></code> type.</p>
+<p>In TypeScript, it has even more sense, because this language supports static typing. In the above case, it will generate a property with the <code class="docutils literal notranslate"><span class="pre">Gator</span></code> type.</p>
+<div class="code highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kr">private</span> <span class="nx">fGator</span><span class="o">:</span> <span class="nx">Gator</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Learn more about factories in the <a class="reference internal" href="#making-reusable-objects">Making reusable objects</a> section.</p>
+</div></blockquote>
+<ol class="arabic simple" start="6">
+<li>The <strong>Build Object</strong> property is not part of the <a class="reference external" href="https://phaser.io">Phaser</a> API. It indicates to the <a class="reference internal" href="#scene-compiler">scene compiler</a> to generate a call to the <code class="docutils literal notranslate"><span class="pre">build</span></code> method. This is useful for objects that are created with a custom factory and a custom object type. You can implement a <code class="docutils literal notranslate"><span class="pre">build</span></code> method in the custom type to set-up the object with initial values that may depend on other object properties. Look in the next image how in the <code class="docutils literal notranslate"><span class="pre">build</span></code> method the velocity values are set regarding the user data set to the object.</li>
+</ol>
+<blockquote>
+<div><img alt="Game Object build." src="_images/scene-editor-game-object-build.png" />
+</div></blockquote>
+<ol class="arabic simple" start="7">
+<li>The <strong>Data</strong> property is associated with the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObject.html#setData__anchor">data</a> property of the <a class="reference external" href="https://phaser.io">Phaser</a> API. This property is a reference to the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.Data.DataManager.html">Phaser.Data.DataManager</a>. It allows setting user data to the object.</li>
+</ol>
+<blockquote>
+<div><p>This is the workflow:</p>
+<ol class="arabic simple">
+<li>Click on the <strong>add</strong> button and write the new data property name.</li>
+</ol>
+<blockquote>
+<div><img alt="Add data property." src="_images/scene-editor-game-object-data-add.png" />
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li>The property was added, now write its value. This value is verbatim-written in the generated code. This means, you can write literals like <code class="docutils literal notranslate"><span class="pre">&quot;high&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">{value:10,</span> <span class="pre">dir:&quot;left&quot;}</span></code> or even JavaScript expressions like <code class="docutils literal notranslate"><span class="pre">Math.random()</span> <span class="pre">*</span> <span class="pre">gator.width</span></code>.</li>
+</ol>
+<blockquote>
+<div><img alt="Set the data property value." src="_images/scene-editor-game-object-data-value.png" />
+</div></blockquote>
+<p>This is how it is inserted in the generated code:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span> <span class="nx">gator</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">gator</span><span class="p">(</span><span class="mf">576.0</span><span class="p">,</span> <span class="mf">368.0</span><span class="p">,</span> <span class="s2">&quot;atlas&quot;</span><span class="p">,</span> <span class="s2">&quot;gator-1&quot;</span><span class="p">);</span>
+<span class="nx">gator</span><span class="p">.</span><span class="nx">setData</span><span class="p">(</span><span class="s2">&quot;distance&quot;</span><span class="p">,</span> <span class="mi">40</span><span class="p">);</span>
+<span class="nx">gator</span><span class="p">.</span><span class="nx">setData</span><span class="p">(</span><span class="s2">&quot;horizontal&quot;</span><span class="p">,</span> <span class="kc">false</span><span class="p">);</span>
+<span class="hll"><span class="nx">gator</span><span class="p">.</span><span class="nx">setData</span><span class="p">(</span><span class="s2">&quot;power&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">);</span>
+</span><span class="nx">gator</span><span class="p">.</span><span class="nx">build</span><span class="p">();</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li>Delete or select other objects with the same property or the same property and value.</li>
+</ol>
+<blockquote>
+<div><img alt="Data property menu." src="_images/scene-editor-game-object-data-value-menu.png" />
+</div></blockquote>
+</div></blockquote>
+</div>
+<div class="section" id="transform-properties-section">
+<h4>Transform properties section<a class="headerlink" href="#transform-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>This section contains the properties and tools to transform the position, scale, and angle of the objects. As you can see, the section toolbar contains a lot of tools, that may be repeated next to the properties or in the main IDE toolbar.</p>
+<p>You can write the value (or a JavaScript expression like <code class="docutils literal notranslate"><span class="pre">12*16</span></code>) of the properties directly in the text-box.</p>
+<img alt="Transform section." src="_images/scene-editor-transform-section.png" />
+<ol class="arabic simple">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Transform.html#x__anchor">Position X/Y properties</a> are part of the <a class="reference external" href="https://phaser.io">Phaser</a> API. You can change them directly or by pressing the <strong>Position tool</strong>. Note the position tool appears next to the property, in the section toolbar and the main IDE toolbar.</li>
+</ol>
+<blockquote>
+<div><img alt="Position properties." src="_images/scene-editor-transform-section-position.png" />
+<p>The <strong>Position tool</strong>  can be activated with the <code class="docutils literal notranslate"><span class="pre">M</span></code> key.</p>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Transform.html#scaleX__anchor">Scale X/Y properties</a> are part of the <a class="reference external" href="https://phaser.io">Phaser</a> API. You can change it also with the <strong>Scale tool</strong>, present next to the property, in the section toolbar or the IDE toolbar. Also, you can press the <code class="docutils literal notranslate"><span class="pre">S</span></code> key.</li>
+</ol>
+<blockquote>
+<div><img alt="Scale properties." src="_images/scene-editor-transform-section-scale.png" />
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Transform.html#angle__anchor">Angle property</a> is part of the <a class="reference external" href="https://phaser.io">Phaser</a> API. It is expressed in degrees and you can change it directly or by pressing the <strong>Angle tool</strong>. This tool can be activated with the <code class="docutils literal notranslate"><span class="pre">N</span></code> key.</li>
+</ol>
+<blockquote>
+<div><img alt="Angle properties." src="_images/scene-editor-transform-section-angle.png" />
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li>The section toolbar provides the buttons to activate the <strong>Position</strong>, <strong>Scale</strong> and <strong>Angle</strong> tools.</li>
+<li>The <strong>Transform Coords tool</strong> allows changing the coords of the transformations. The values are <strong>local</strong> or <strong>global</strong>.</li>
+</ol>
+<blockquote>
+<div><img alt="Transform coords." src="_images/scene-editor-transform-section-coords.png" />
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li>The <strong>Align tools</strong> allow to align the objects to the left, right, center, top, bottom, and middle. If you select many objects, the align operation works taking one of them as reference. If you select a single object, the align operations take as reference the borders of the scene.</li>
+</ol>
+</div>
+<div class="section" id="origin-properties-section">
+<h4>Origin properties section<a class="headerlink" href="#origin-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>This section contains the properties and tools to change the origin of an object. The origin tool can be activated by pressing the <strong>Origin tool</strong> button or the <code class="docutils literal notranslate"><span class="pre">O</span></code> key.</p>
+<blockquote>
+<div><img alt="Origin properties." src="_images/scene-editor-transform-section-origin.png" />
+<p>Also, section toolbar provides shortcuts to set the origin of an object to a preset value.</p>
+<img alt="Origin presets." src="_images/scene-editor-transform-section-origin-presets.png" />
+</div></blockquote>
+</div>
+<div class="section" id="flip-properties-section">
+<h4>Flip properties section<a class="headerlink" href="#flip-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>This is a simple section with two buttons to flip the object in the X (<a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Flip.html#flipX__anchor">flipX</a>) or Y (<a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Flip.html#flipY__anchor">flipY</a>) axes. These properties are <a class="reference external" href="https://phaser.io">Phaser</a> API.</p>
+<img alt="Flip properties." src="_images/scene-editor-flip-section.png" />
+</div>
+<div class="section" id="scroll-factor-properties-section">
+<h4>Scroll Factor properties section<a class="headerlink" href="#scroll-factor-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>This section provides the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.ScrollFactor.html">scroll factor properties</a>, that are part of the <a class="reference external" href="https://phaser.io">Phaser</a> API.</p>
+<img alt="Scroll factor properties." src="_images/scene-editor-scrollfactor-section.png" />
+</div>
+<div class="section" id="tint-properties-section">
+<h4>Tint properties section<a class="headerlink" href="#tint-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html">tint properties</a> are used to change the tint color of the objects, without the need to create a new texture. You can apply a single tint color to the whole texture or different tint colors in different places of the texture. These properties are part of the <a class="reference external" href="https://phaser.io">Phaser</a> API.</p>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">Tint properties are applied only if the WebGL renderer is used. Learn how to configure the renderer in the <a class="reference internal" href="#scene-renderer-preferences">Scene renderer preferences</a> section.</p>
+</div>
+<img alt="Tint properties." src="_images/scene-editor-tint-section.png" />
+<ol class="arabic simple">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html#isTinted__anchor">isTinted</a> property. Check it to enable the tinting on the object.</li>
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html#tintFill__anchor">tintFill</a> property. Check it to Fill or Add the tint color.</li>
+</ol>
+<blockquote>
+<div><img alt="Tint fill." src="_images/scene-editor-tint-section-fill.png" />
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html#tintFill__anchor">tint</a> property. It applies a single tint color to the whole object.</li>
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html#tintTopLeft__anchor">tintTopLeft</a> and <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html#tintTopRight__anchor">tintTopRight</a> properties. The tint colors to be applied to the top corners of the object.</li>
+</ol>
+<blockquote>
+<div><img alt="Tint property." src="_images/scene-editor-tint-section-tint.png" />
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html#tintBottomLeft__anchor">tintBottomLeft</a> and <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Tint.html#tintBottomRight__anchor">tintBottomRight</a> properties. The tint colors to be applied to the bottom corners of the object.</li>
+</ol>
+<blockquote>
+<div><img alt="Tint properties for the top and the bottom." src="_images/scene-editor-tint-section-tintTopBottom.png" />
+</div></blockquote>
+</div>
+</div>
+<div class="section" id="image">
+<h3>7.3.2&nbsp;&nbsp;&nbsp;Image<a class="headerlink" href="#image" title="Permalink to this headline">¶</a></h3>
+<p>When you drop a texture in the <a class="reference external" href="scene-editor.html">Scene Editor</a>, by default, it creates a  <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Image.html">Phaser.GameObjects.Image</a> object. The main difference with the <a class="reference internal" href="#sprite">Sprite</a> is that <strong>Image</strong> objects cannot <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Sprite.html#play__anchor">play sprite animations</a>.</p>
+<p><strong>Image</strong> objects are created in code using the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#image__anchor">image factory</a>:</p>
+<div class="code highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span> <span class="nx">branch_1</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">image</span><span class="p">(</span><span class="mi">192</span><span class="p">,</span> <span class="mi">512</span><span class="p">,</span> <span class="s2">&quot;atlas-props&quot;</span><span class="p">,</span> <span class="s2">&quot;branch-01&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The <strong>Image</strong> object contains all the <a class="reference internal" href="#common-properties">common properties</a>:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#variable-properties-section">Variable properties section</a></li>
+<li><a class="reference internal" href="#editor-properties-section">Editor properties section</a></li>
+<li><a class="reference internal" href="#game-object-properties-section">Game Object properties section</a></li>
+<li><a class="reference internal" href="#transform-properties-section">Transform properties section</a></li>
+<li><a class="reference internal" href="#origin-properties-section">Origin properties section</a></li>
+<li><a class="reference internal" href="#flip-properties-section">Flip properties section</a></li>
+<li><a class="reference internal" href="#scroll-factor-properties-section">Scroll Factor properties section</a></li>
+<li><a class="reference internal" href="#tint-properties-section">Tint properties section</a></li>
+</ul>
+<p>Also, it contains the <a class="reference internal" href="#texture-properties-section">Texture properties section</a>.</p>
+<div class="section" id="texture-properties-section">
+<h4>Texture properties section<a class="headerlink" href="#texture-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>There are multiple types of objects that <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Components.Texture.html#texture__anchor">contains textures</a>, like the <a class="reference internal" href="#image">Image</a>, <a class="reference internal" href="#sprite">Sprite</a> and <a class="reference internal" href="#tile-sprite">Tile Sprite</a>. This section displays the texture of an object and buttons to perform related actions.</p>
+<img alt="Texture section." src="_images/scene-editor-texture-section.png" />
+<ol class="arabic simple">
+<li>The <strong>Texture</strong> button. It shows the <strong>frame</strong> and <strong>key</strong> of the texture. Click on it to change the texture of the object. You can double click on the texture preview too. It opens a dialog with all the textures defined in the <a class="reference external" href="asset-pack-editor.html">asset pack files</a> of the project.</li>
+</ol>
+<blockquote>
+<div><img alt="Change the texture of the object." src="_images/scene-editor-texture-section-change.png" />
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li>The <strong>Delete texture</strong> button. It removes the texture from the object.</li>
+</ol>
+<blockquote>
+<div><img alt="Delete the object texture." src="_images/scene-editor-texture-section-delete.png" />
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li>Click the <strong>Select all</strong> button to select in the scene all the objects with the same texture.</li>
+<li>All textures in the <a class="reference external" href="scene-editor.html">Scene Editor</a> are defined in asset pack files. This button opens the asset pack file containing the texture in the <a class="reference external" href="asset-pack-editor.html">Asset Pack Editor</a>.</li>
+<li>If the texture was packed with the <a class="reference external" href="texture-packer-editor.html">Texture Packer Editor</a>, this button opens the atlas file that contains the texture.</li>
+</ol>
+</div>
+</div>
+<div class="section" id="sprite">
+<h3>7.3.3&nbsp;&nbsp;&nbsp;Sprite<a class="headerlink" href="#sprite" title="Permalink to this headline">¶</a></h3>
+<p>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Sprite.html">Phaser.GameObjects.Sprite</a> object is often used to represent characters and items. The main difference with the <a class="reference internal" href="#image">Image</a> object is that the <strong>Sprite</strong> can <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Sprite.html#play__anchor">play sprite animations</a>.</p>
+<p>To create a <strong>Sprite</strong> object you can:</p>
+<ul>
+<li><p class="first"><a class="reference external" href="#morphing-objects-to-a-different-type">Morph</a> an scene object into a <strong>Sprite</strong> object.</p>
+</li>
+<li><p class="first">Drop on the scene an animation key from the <a class="reference internal" href="#blocks-view">Blocks view</a>.</p>
+<img alt="Create sprite with animation." src="_images/scene-editor-create-sprite.png" />
+</li>
+</ul>
+<p><strong>Sprite</strong> objects are created in code using the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#sprite__anchor">sprite factory</a>:</p>
+<div class="code highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span> <span class="nx">grasshopper</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">sprite</span><span class="p">(</span><span class="mi">577</span><span class="p">,</span> <span class="mi">675</span><span class="p">,</span> <span class="s2">&quot;atlas&quot;</span><span class="p">,</span> <span class="s2">&quot;grasshopper-idle-1&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The <strong>Sprite</strong> object contains all the <a class="reference internal" href="#common-properties">common properties</a>:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#variable-properties-section">Variable properties section</a></li>
+<li><a class="reference internal" href="#editor-properties-section">Editor properties section</a></li>
+<li><a class="reference internal" href="#game-object-properties-section">Game Object properties section</a></li>
+<li><a class="reference internal" href="#transform-properties-section">Transform properties section</a></li>
+<li><a class="reference internal" href="#origin-properties-section">Origin properties section</a></li>
+<li><a class="reference internal" href="#flip-properties-section">Flip properties section</a></li>
+<li><a class="reference internal" href="#scroll-factor-properties-section">Scroll Factor properties section</a></li>
+<li><a class="reference internal" href="#tint-properties-section">Tint properties section</a></li>
+</ul>
+<p>It also contains the:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#texture-properties-section">Texture properties section</a>, that is dedicated to all the objects with texture.</li>
+<li><a class="reference internal" href="#animations-properties-section">Animations properties section</a>, that is dedicated only to the <strong>Sprite</strong> objects.</li>
+</ul>
+<div class="section" id="animations-properties-section">
+<h4>Animations properties section<a class="headerlink" href="#animations-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>As we explained in the previous topic, the <a class="reference internal" href="#sprite">Sprite</a> object a <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.Sprite.html#play__anchor">play sprite animations</a>. In many cases, you may want to place animated objects in the scene with an initial animation. <a class="reference external" href="https://phaser.io">Phaser</a> does not provide an <strong>initial animation</strong> or <strong>auto-play animation</strong> property, but the <a class="reference external" href="scene-editor.html">Scene Editor</a> allows to set this <strong>auto-play animation</strong> to the <strong>Sprite</strong> object, and the compiler will generate an extra instruction that plays the animation:</p>
+<div class="highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="kd">var</span> <span class="nx">grasshopper</span> <span class="o">=</span> <span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">sprite</span><span class="p">(</span><span class="mi">577</span><span class="p">,</span> <span class="mi">675</span><span class="p">,</span> <span class="s2">&quot;atlas&quot;</span><span class="p">,</span> <span class="s2">&quot;grasshopper-idle-1&quot;</span><span class="p">)</span>
+<span class="hll"><span class="nx">grasshopper</span><span class="p">.</span><span class="nx">anims</span><span class="p">.</span><span class="nx">play</span><span class="p">(</span><span class="s2">&quot;grasshopper-idle&quot;</span><span class="p">);</span>
+</span></pre></div>
+</div>
+<p>The <strong>Animations</strong> properties section shows a preview of the <strong>auto-play animation</strong> and the buttons to select the animation or remove it.</p>
+<img alt="Auto-play animation." src="_images/scene-editor-animations-section.png" />
+<ol class="arabic simple">
+<li>A button that shows the key of the animation and that you can click to select another animation.</li>
+</ol>
+<blockquote>
+<div><img alt="Select the auto-play animation." src="_images/scene-editor-animations-section-select.png" />
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li>Removes the <strong>auto-play animation</strong>. This means, no animation is played when the object is created.</li>
+<li>The playback buttons of the animation preview.</li>
+<li>A button to select all the objects with the same <strong>auto-play animation</strong>.</li>
+<li>A button to open the <strong>auto-play animation</strong> key in the <a class="reference external" href="asset-pack-editor.html">Asset Pack Editor</a>.</li>
+<li>A button to open the <strong>auto-play animation</strong> in the <a class="reference external" href="animations-editor.html">Animations Editor</a>.</li>
+</ol>
+</div>
+</div>
+<div class="section" id="tile-sprite">
+<h3>7.3.4&nbsp;&nbsp;&nbsp;Tile Sprite<a class="headerlink" href="#tile-sprite" title="Permalink to this headline">¶</a></h3>
+<p>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.TileSprite.html">Phaser.GameObjects.TileSprite</a> object is used in backgrounds, platforms, and any other object that can be rendered as a repeated texture. We recommend reading the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.TileSprite.html">API documentation</a> for tips and better understanding.</p>
+<p>To create a <strong>Tile Sprite</strong> object, you can click on the <a class="reference external" href="#adding-objects-to-the-scene">Add Object button</a> and select the <strong>Tile Sprite</strong> option. Or you can:</p>
+<ol class="arabic simple">
+<li>Create an <a class="reference internal" href="#image">Image</a> or <a class="reference internal" href="#sprite">Sprite</a> object (using any method).</li>
+<li>Morph the <a class="reference internal" href="#image">Image</a> or <a class="reference internal" href="#sprite">Sprite</a> object into a <strong>Tile Sprite</strong> object. You can do this in two ways:</li>
+</ol>
+<blockquote>
+<div><ul>
+<li><p class="first">Morph it by selecting the <strong>Tile Sprite</strong> type in the <a class="reference internal" href="#editor-properties-section">Editor properties section</a>.</p>
+<blockquote>
+<div><img alt="Morph to Tile Sprite." src="_images/scene-editor-tilesprite-morph.png" />
+</div></blockquote>
+</li>
+<li><p class="first">Select the object and press the <code class="docutils literal notranslate"><span class="pre">L</span></code> key. It morphs the object into a <strong>Tile Sprite</strong> and activate the ** Tile Size** tool.</p>
+<img alt="Morph to Tile Sprite and activate the Tile Size tool." src="_images/scene-editor-tilesprite-morph-and-resize.png" />
+</li>
+</ul>
+</div></blockquote>
+<p><strong>Tile Sprite</strong> objects are created in code using the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#tileSprite__anchor">tileSprite factory</a>:</p>
+<div class="code highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">tileSprite</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="s2">&quot;backgrounds&quot;</span><span class="p">,</span> <span class="s2">&quot;bg-trees&quot;</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The <strong>Tile Sprite</strong> object contains all the <a class="reference internal" href="#common-properties">common properties</a>:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#variable-properties-section">Variable properties section</a></li>
+<li><a class="reference internal" href="#editor-properties-section">Editor properties section</a></li>
+<li><a class="reference internal" href="#game-object-properties-section">Game Object properties section</a></li>
+<li><a class="reference internal" href="#transform-properties-section">Transform properties section</a></li>
+<li><a class="reference internal" href="#origin-properties-section">Origin properties section</a></li>
+<li><a class="reference internal" href="#flip-properties-section">Flip properties section</a></li>
+<li><a class="reference internal" href="#scroll-factor-properties-section">Scroll Factor properties section</a></li>
+<li><a class="reference internal" href="#tint-properties-section">Tint properties section</a></li>
+</ul>
+<p>It also contains the:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#texture-properties-section">Texture properties section</a>, that is dedicated to all the objects with texture.</li>
+<li><a class="reference internal" href="#tile-sprite-properties-section">Tile Sprite properties section</a>, that is dedicated only to the <strong>Tile Sprite</strong> objects.</li>
+</ul>
+<div class="section" id="tile-sprite-properties-section">
+<h4>Tile Sprite properties section<a class="headerlink" href="#tile-sprite-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>This section provides editors for the <strong>Tile Sprite</strong> specific properties and the shortcuts to activate different <strong>Tile Sprite</strong> tools.</p>
+<img alt="Tile Sprite properties." src="_images/scene-editor-tilesprite-section.png" />
+<ol class="arabic simple">
+<li>The <strong>Tile Size</strong> has the <strong>Width</strong> and <strong>Height</strong> properties. You can set the property’s value directly in the text-boxes or activating the <strong>Tile Size tool</strong>. This tool displays three handlers to change the <strong>width</strong>, <strong>height</strong> or <strong>both</strong>. The tool can be activated also by pressing the <code class="docutils literal notranslate"><span class="pre">L</span></code> key.</li>
+</ol>
+<blockquote>
+<div><p>Also, you can set the <strong>Tile Size</strong> to the original texture size.</p>
+<img alt="Tile Sprite size properties." src="_images/scene-editor-tilesprite-section-size.png" />
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.TileSprite.html#setTilePosition__anchor">tilePosition</a> property. You can change it with the <strong>Tile Position tool</strong> or setting the values directly in the text-boxes.</li>
+</ol>
+<blockquote>
+<div><img alt="Tile Sprite position properties." src="_images/scene-editor-tilesprite-section-tileposition.png" />
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.TileSprite.html#setTileScale__anchor">tileScale</a> property. You can change it with the <strong>Tile Scale tool</strong> or setting the values directly in the text-boxes.</li>
+</ol>
+<blockquote>
+<div><img alt="Tile Sprite scale properties." src="_images/scene-editor-tilesprite-section-tilescale.png" />
+</div></blockquote>
+</div>
+</div>
+<div class="section" id="bitmap-text">
+<h3>7.3.5&nbsp;&nbsp;&nbsp;Bitmap Text<a class="headerlink" href="#bitmap-text" title="Permalink to this headline">¶</a></h3>
+<p>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.BitmapText.html">Phaser.GameObjects.BitmapText</a> is widely used in <a class="reference external" href="https://phaser.io">Phaser</a> game development to display texts.</p>
+<p>You can create a <a class="reference internal" href="#bitmap-text">Bitmap Text</a> object in two ways:</p>
+<ul>
+<li><p class="first">Drag a <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.BitmapFontFile.html">BitmapFontFile</a> key from the <a class="reference internal" href="#blocks-view">Blocks view</a> and drop it in the scene.</p>
+<img alt="Drop BitmapFont key to create a BitmapText object." src="_images/scene-editor-bitmap-text-drop.png" />
+</li>
+<li><p class="first">Or click on the <a class="reference external" href="#adding-objects-to-the-scene">Add Object button</a> and select a <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.Loader.FileTypes.BitmapFontFile.html">BitmapFontFile</a> key.</p>
+<img alt="Create a BitmapText object." src="_images/scene-editor-bitmap-text-create.png" />
+</li>
+</ul>
+<p><strong>Bitmap Text</strong> objects are created in code using the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#bitmapText__anchor">bitmapText factory</a>:</p>
+<div class="code highlight-javascript notranslate"><div class="highlight"><pre><span></span><span class="k">this</span><span class="p">.</span><span class="nx">add</span><span class="p">.</span><span class="nx">bitmapText</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="s2">&quot;desyrel&quot;</span><span class="p">,</span> <span class="s2">&quot;Hello bitmap text!&quot;</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>The <strong>Bitmap Text</strong> type contains all the <a class="reference internal" href="#common-properties">common properties</a>:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#variable-properties-section">Variable properties section</a></li>
+<li><a class="reference internal" href="#editor-properties-section">Editor properties section</a></li>
+<li><a class="reference internal" href="#game-object-properties-section">Game Object properties section</a></li>
+<li><a class="reference internal" href="#transform-properties-section">Transform properties section</a></li>
+<li><a class="reference internal" href="#origin-properties-section">Origin properties section</a></li>
+<li><a class="reference internal" href="#flip-properties-section">Flip properties section</a></li>
+<li><a class="reference internal" href="#scroll-factor-properties-section">Scroll Factor properties section</a></li>
+<li><a class="reference internal" href="#tint-properties-section">Tint properties section</a></li>
+</ul>
+<p>It also contains the:</p>
+<ul class="simple">
+<li><a class="reference internal" href="#text-properties-section">Text properties section</a>, that is dedicated to all the objects with texts.</li>
+<li><a class="reference internal" href="#bitmap-text-properties-section">Bitmap Text properties section</a>, that is dedicated only to the <strong>Bitmap Text</strong> objects.</li>
+</ul>
+<div class="section" id="text-properties-section">
+<h4>Text properties section<a class="headerlink" href="#text-properties-section" title="Permalink to this headline">¶</a></h4>
+<p><a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> supports two type of objects that display texts: <a class="reference internal" href="#text">Text</a> and <a class="reference internal" href="#bitmap-text">Bitmap Text</a>. This section is shared by both types, and it is just about to edit the text value of the objects.</p>
+<img alt="Text section." src="_images/scene-editor-text-section.png" />
+</div>
+<div class="section" id="bitmap-text-properties-section">
+<h4>Bitmap Text properties section<a class="headerlink" href="#bitmap-text-properties-section" title="Permalink to this headline">¶</a></h4>
+<p>This section is dedicated only to <strong>Bitmap Text</strong> objects.</p>
+<img alt="Bitmap Text section." src="_images/scene-editor-bitmap-text-section.png" />
+<ol class="arabic simple">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.BitmapText.html#align__anchor">align</a> property. You can align the multi-line text to the left, center, or right.</li>
+</ol>
+<blockquote>
+<div><img alt="Align property." src="_images/scene-editor-bitmap-text-section-align.png" />
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li>The <strong>Font</strong> property is used to pass the key of the font (from the BitmapFont cache) to the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.GameObjectFactory.html#bitmapText__anchor">bitmapText factory</a>. It is a button, click it to select a new font key.</li>
+</ol>
+<blockquote>
+<div><img alt="Change the font to to the Bitmap Text." src="_images/scene-editor-bitmap-text-section-font.png" />
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.BitmapText.html#fontSize__anchor">fontSize</a> property. In the section toolbar there are buttons to increase/decrease the size.</li>
+<li>The <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.BitmapText.html#letterSpacing__anchor">letterSpacing</a> property.</li>
+<li>The align buttons in the toolbar. Just like in point 1.</li>
+<li>A button to change the font. Just like in point 2.</li>
+<li>The buttons to increase/decrease the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.GameObjects.BitmapText.html#fontSize__anchor">fontSize</a>.</li>
+</ol>
+</div>
+</div>
+<div class="section" id="text">
+<h3>7.3.6&nbsp;&nbsp;&nbsp;Text<a class="headerlink" href="#text" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="group">
+<h3>7.3.7&nbsp;&nbsp;&nbsp;Group<a class="headerlink" href="#group" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="morphing-objects-to-a-different-type">
+<h3>7.3.8&nbsp;&nbsp;&nbsp;Morphing objects to a different type<a class="headerlink" href="#morphing-objects-to-a-different-type" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="making-reusable-objects">
+<h3>7.3.9&nbsp;&nbsp;&nbsp;Making reusable objects<a class="headerlink" href="#making-reusable-objects" title="Permalink to this headline">¶</a></h3>
+</div>
+</div>
+<div class="section" id="scene-properties">
+<h2>7.4&nbsp;&nbsp;&nbsp;Scene properties<a class="headerlink" href="#scene-properties" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="snapping-properties-section">
+<h3>7.4.1&nbsp;&nbsp;&nbsp;Snapping properties section<a class="headerlink" href="#snapping-properties-section" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="display-properties-section">
+<h3>7.4.2&nbsp;&nbsp;&nbsp;Display properties section<a class="headerlink" href="#display-properties-section" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="compiler-properties-section">
+<h3>7.4.3&nbsp;&nbsp;&nbsp;Compiler properties section<a class="headerlink" href="#compiler-properties-section" title="Permalink to this headline">¶</a></h3>
+</div>
+<div class="section" id="webview-properties-section">
+<h3>7.4.4&nbsp;&nbsp;&nbsp;WebView properties section<a class="headerlink" href="#webview-properties-section" title="Permalink to this headline">¶</a></h3>
+</div>
+</div>
+<div class="section" id="scene-compiler">
+<h2>7.5&nbsp;&nbsp;&nbsp;Scene Compiler<a class="headerlink" href="#scene-compiler" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="scene-editor-preferences">
+<h2>7.6&nbsp;&nbsp;&nbsp;Scene Editor preferences<a class="headerlink" href="#scene-editor-preferences" title="Permalink to this headline">¶</a></h2>
+<div class="section" id="scene-renderer-preferences">
+<h3>7.6.1&nbsp;&nbsp;&nbsp;Scene renderer preferences<a class="headerlink" href="#scene-renderer-preferences" title="Permalink to this headline">¶</a></h3>
+</div>
+</div>
+<div class="section" id="scene-editor-toolbar">
+<h2>7.7&nbsp;&nbsp;&nbsp;Scene Editor toolbar<a class="headerlink" href="#scene-editor-toolbar" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="blocks-view">
+<h2>7.8&nbsp;&nbsp;&nbsp;Blocks view<a class="headerlink" href="#blocks-view" title="Permalink to this headline">¶</a></h2>
+<p>The <a class="reference external" href="workbench.html#blocks-view">general purpose Blocks view</a> provides building blocks for the active editor. In the case of the <a class="reference external" href="scene-editor.html">Scene Editor</a>, the <a class="reference internal" href="#blocks-view">Blocks view</a> displays all the <a class="reference external" href="asset-pack-editor.html">file configurations or file keys</a> that you can use to create the scene objects:</p>
+<ul class="simple">
+<li>Image keys.</li>
+<li>Atlas frame keys.</li>
+<li>Sprite-sheet frame keys.</li>
+<li>Animation keys.</li>
+<li>Bitmap Font keys.</li>
+</ul>
+</div>
+<div class="section" id="outline-view">
+<h2>7.9&nbsp;&nbsp;&nbsp;Outline view<a class="headerlink" href="#outline-view" title="Permalink to this headline">¶</a></h2>
+</div>
+<div class="section" id="keyboard-shortcuts">
+<h2>7.10&nbsp;&nbsp;&nbsp;Keyboard shortcuts<a class="headerlink" href="#keyboard-shortcuts" title="Permalink to this headline">¶</a></h2>
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="code-editors.html" class="btn btn-neutral float-right" title="8   Code Editors" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="animations-editor.html" class="btn btn-neutral" title="6   Animations Editor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2016-2020, Arian Fornaris.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'./',
+            VERSION:'2.1.7',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="_static/jquery.js"></script>
+      <script type="text/javascript" src="_static/underscore.js"></script>
+      <script type="text/javascript" src="_static/doctools.js"></script>
+      <script type="text/javascript" src="_static/language_data.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+</body>
+</html>

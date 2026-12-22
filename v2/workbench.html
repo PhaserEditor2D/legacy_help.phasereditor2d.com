@@ -1,0 +1,877 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-67206336-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-67206336-2');
+</script>
+
+  <meta charset="utf-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>3   Workbench &mdash; Phaser Editor Help</title>
+  
+
+  
+  
+    <link rel="shortcut icon" href="_static/logo.png"/>
+  
+  
+  
+
+  
+
+  
+  
+    
+
+  
+
+  
+  
+    <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+  
+
+  
+
+  <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+  
+
+  
+        <link rel="index" title="Index"
+              href="genindex.html"/>
+        <link rel="search" title="Search" href="search.html"/>
+    <link rel="top" title="Phaser Editor Help" href="index.html"/>
+        <link rel="next" title="4   Texture Packer Editor" href="texture-packer-editor.html"/>
+        <link rel="prev" title="2   First Steps" href="first-steps.html"/> 
+
+  
+  <script src="_static/js/modernizr.min.js"></script>
+
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+   
+  <div class="wy-grid-for-nav">
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+          
+
+          
+            <a href="index.html" class="icon icon-home"> Phaser Editor 2D
+          
+
+          
+            <img src="_static/logo.png" class="logo" />
+          
+          </a>
+
+          
+            
+            
+              <div class="version">
+                2.1.7
+              </div>
+            
+          
+
+          
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+          
+        </div>
+
+        <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+          
+            
+            
+              
+            
+            
+              <p class="caption"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="intro.html">1&nbsp;&nbsp;&nbsp;Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="first-steps.html">2&nbsp;&nbsp;&nbsp;First Steps</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">3&nbsp;&nbsp;&nbsp;Workbench</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#views">3.1&nbsp;&nbsp;&nbsp;Views</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#editors">3.2&nbsp;&nbsp;&nbsp;Editors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#perspectives">3.3&nbsp;&nbsp;&nbsp;Perspectives</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#workspace-projects-and-resources">3.4&nbsp;&nbsp;&nbsp;Workspace, projects, and resources</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#resources">3.4.1&nbsp;&nbsp;&nbsp;Resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resource-properties">3.4.2&nbsp;&nbsp;&nbsp;Resource properties</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#resource-filters">3.4.3&nbsp;&nbsp;&nbsp;Resource filters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cleaning-projects">3.4.4&nbsp;&nbsp;&nbsp;Cleaning projects</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#resource-wizards">3.5&nbsp;&nbsp;&nbsp;Resource wizards</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#phaser-project-wizard">3.5.1&nbsp;&nbsp;&nbsp;Phaser Project Wizard</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#project-structure">Project structure</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#phaser-example-project-wizard">3.5.2&nbsp;&nbsp;&nbsp;Phaser Example Project Wizard</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#import-and-export-wizards">3.6&nbsp;&nbsp;&nbsp;Import and Export wizards</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#preferences">3.7&nbsp;&nbsp;&nbsp;Preferences</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#themes">3.7.1&nbsp;&nbsp;&nbsp;Themes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key-bindings">3.7.2&nbsp;&nbsp;&nbsp;Key Bindings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#phaser-editor-preferences">3.7.3&nbsp;&nbsp;&nbsp;Phaser Editor preferences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#external-code-editor-preferences">3.7.4&nbsp;&nbsp;&nbsp;External Code Editor preferences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#optimize-png-preferences">3.7.5&nbsp;&nbsp;&nbsp;Optimize PNG preferences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preview-preferences">3.7.6&nbsp;&nbsp;&nbsp;Preview preferences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#project-preferences">3.7.7&nbsp;&nbsp;&nbsp;Project preferences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scene-editor-preferences">3.7.8&nbsp;&nbsp;&nbsp;Scene Editor preferences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#webview-preferences">3.7.9&nbsp;&nbsp;&nbsp;WebView preferences</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#main-toolbar">3.8&nbsp;&nbsp;&nbsp;Main toolbar</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#home-button">3.8.1&nbsp;&nbsp;&nbsp;Home button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#new-button">3.8.2&nbsp;&nbsp;&nbsp;New button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#play-button">3.8.3&nbsp;&nbsp;&nbsp;Play button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#toolbar-editor-area">3.8.4&nbsp;&nbsp;&nbsp;Toolbar editor area</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quick-access-button">3.8.5&nbsp;&nbsp;&nbsp;Quick Access button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-view-button">3.8.6&nbsp;&nbsp;&nbsp;Add view button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reset-perspective-button">3.8.7&nbsp;&nbsp;&nbsp;Reset perspective button</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#open-perspective-button">3.8.8&nbsp;&nbsp;&nbsp;Open perspective button</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#properties-view">3.9&nbsp;&nbsp;&nbsp;Properties view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#outline-view">3.10&nbsp;&nbsp;&nbsp;Outline view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#blocks-view">3.11&nbsp;&nbsp;&nbsp;Blocks view</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#other-blocks-view-features">3.11.1&nbsp;&nbsp;&nbsp;Other Blocks view features</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#active-project">3.12&nbsp;&nbsp;&nbsp;Active project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#assets-view">3.13&nbsp;&nbsp;&nbsp;Assets view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#project-view">3.14&nbsp;&nbsp;&nbsp;Project view</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#quick-resource-search">3.14.1&nbsp;&nbsp;&nbsp;Quick resource search</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#in-line-preview-of-files">3.14.2&nbsp;&nbsp;&nbsp;In-line preview of files</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#zooming">3.14.3&nbsp;&nbsp;&nbsp;Zooming</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#properties-support">3.14.4&nbsp;&nbsp;&nbsp;Properties support</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#context-menu">3.14.5&nbsp;&nbsp;&nbsp;Context menu</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#project-explorer-view">3.15&nbsp;&nbsp;&nbsp;Project Explorer view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#terminal-view">3.16&nbsp;&nbsp;&nbsp;Terminal view</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#perspectives-overview">3.17&nbsp;&nbsp;&nbsp;Perspectives overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#start-perspective">3.17.1&nbsp;&nbsp;&nbsp;Start perspective</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scene-perspective">3.17.2&nbsp;&nbsp;&nbsp;Scene perspective</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#code-perspective">3.17.3&nbsp;&nbsp;&nbsp;Code perspective</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#git-perspective">3.17.4&nbsp;&nbsp;&nbsp;Git perspective</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-updates">3.18&nbsp;&nbsp;&nbsp;Automatic updates</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#phaser-version-update">3.18.1&nbsp;&nbsp;&nbsp;Phaser version update</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#possible-issues">3.18.2&nbsp;&nbsp;&nbsp;Possible issues</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#help-system">3.19&nbsp;&nbsp;&nbsp;Help System</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="texture-packer-editor.html">4&nbsp;&nbsp;&nbsp;Texture Packer Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="asset-pack-editor.html">5&nbsp;&nbsp;&nbsp;Asset Pack Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="animations-editor.html">6&nbsp;&nbsp;&nbsp;Animations Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scene-editor.html">7&nbsp;&nbsp;&nbsp;Scene Editor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="code-editors.html">8&nbsp;&nbsp;&nbsp;Code Editors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="phaser-labs.html">9&nbsp;&nbsp;&nbsp;Phaser Labs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="misc.html">10&nbsp;&nbsp;&nbsp;Miscellaneous</a></li>
+</ul>
+
+            
+          
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Phaser Editor 2D</a>
+        
+      </nav>
+
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div role="navigation" aria-label="breadcrumbs navigation">
+
+  <ul class="wy-breadcrumbs">
+    
+      <li><a href="index.html">Docs</a> &raquo;</li>
+        
+      <li>3&nbsp;&nbsp;&nbsp;Workbench</li>
+    
+    
+      <li class="wy-breadcrumbs-aside">
+        
+            
+        
+      </li>
+    
+  </ul>
+
+  
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+            
+  <div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">Read the documentation of the latest major version of Phaser Editor 2D <a class="reference external" href="https://help.phasereditor2d.com">here</a>.</p>
+</div>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">This documentation is in construction.</p>
+</div>
+<div class="section" id="workbench">
+<h1>3&nbsp;&nbsp;&nbsp;Workbench<a class="headerlink" href="#workbench" title="Permalink to this headline">¶</a></h1>
+<p><a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> is based on the <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> and inherits its concepts and tools. In this chapter we explain some key concepts of the workbench, that is the term used in <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> to refers to the desktop development environment.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/gettingStarted/qs-02a.htm?cp=0_1_0_0">Learn more in the Eclipse Help about the workbench</a></p>
+<p>The <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> is a general purpose tool that is open, flexible and powerful. Maybe, for this reason, it is complex for some users, but we believe that we can customize and transform it into a friendly, modern and productive tool for game development.</p>
+<p>When you run the editor, it opens the workbench in the selected workspace. The workbench contains windows, and each window contains parts (views and editors), an editor area, <a class="reference internal" href="#main-toolbar">main toolbar</a> and main menu. All these elements are grouped and layout in a perspective, and you can switch perspectives. Different windows may contain different perspectives. For example, you can open the Scene design perspective in a window and the Phaser Labs perspective in another window, that you can move to a second monitor.</p>
+<img alt="_images/workbench-overview.png" src="_images/workbench-overview.png" />
+<div class="section" id="views">
+<h2>3.1&nbsp;&nbsp;&nbsp;Views<a class="headerlink" href="#views" title="Permalink to this headline">¶</a></h2>
+<p>A view is a small window, or better say, a <strong>part</strong>, inside the workbench window. They are commonly used to present the information of a certain resource (workspace, project or file). A view may have a menu or/and a toolbar, with commands that only affect the view’s content.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/gettingStarted/qs-02e.htm?cp=0_1_0_1_1">Learn more about views in the Eclipse Help</a></p>
+<img alt="_images/view-menu-toolbar.png" src="_images/view-menu-toolbar.png" />
+<p>Most of the view is about to navigate content or show the properties of an object. However, some views allow to edit content, but that content is modified at the moment, there is not the <strong>dirty</strong> concept available in editors. A view may persist its state in the workspace metadata.</p>
+<p>You can add, close, stack, dock, minimize/maximize views. The views layout are part of the perspective and is persisted across sessions or perspective switching.</p>
+</div>
+<div class="section" id="editors">
+<h2>3.2&nbsp;&nbsp;&nbsp;Editors<a class="headerlink" href="#editors" title="Permalink to this headline">¶</a></h2>
+<p>The editors are, like the views, <strong>parts</strong> of the workbench window. You can close, add, stack, dock, minimize/maximize editors, but the editor layout is not part of the perspective. This means, when you switch to another perspective, the editors remain open. Only the editor area is affected.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/gettingStarted/qs-02d.xhtml?cp=0_1_0_1_0">Learn more about editors in the Eclipse Help</a></p>
+<p>Editors have input. The common input of an editor is a file. The editors have a <strong>dirty</strong> state, that is activated when the content is modified but not saved. When you close an editor it shows a confirmation dialog if its state is <strong>dirty</strong>.</p>
+<p>An editor can contribute items to the <a class="reference internal" href="#main-toolbar">main toolbar</a>. When an editor is activated, the center of the toolbar is filled with its contributions.</p>
+<img alt="_images/toolbar-contributions.png" src="_images/toolbar-contributions.png" />
+</div>
+<div class="section" id="perspectives">
+<h2>3.3&nbsp;&nbsp;&nbsp;Perspectives<a class="headerlink" href="#perspectives" title="Permalink to this headline">¶</a></h2>
+<p>A perspective groups views and menu items with a common purpose. For example, the <a class="reference internal" href="#scene-perspective">Scene perspective</a> provides the views to better design scenes and related assets.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/gettingStarted/qs-43.htm?cp=0_1_0_15">Learn more about perspectives in the Eclipse Help</a></p>
+<p>The layout of the views and the editor area is persisted in the perspective. If you change the layout, the perspective is modified. Actually, you can reset a perspective or save its layout as a new perspective.</p>
+<p>In the <em>Window</em> → <em>Perspective</em> menu has listed the operations you can do with perspectives (Open, Customize, Save As, Reset, Close, Close All). In addition, in the toolbar you can do a few of them:</p>
+<img alt="_images/toolbar-perspective-section.png" src="_images/toolbar-perspective-section.png" />
+<ol class="arabic simple">
+<li>Open a view.</li>
+<li>Reset the perspective.</li>
+<li>Switch to another perspective.</li>
+</ol>
+</div>
+<div class="section" id="workspace-projects-and-resources">
+<h2>3.4&nbsp;&nbsp;&nbsp;Workspace, projects, and resources<a class="headerlink" href="#workspace-projects-and-resources" title="Permalink to this headline">¶</a></h2>
+<p>The workspace is a folder that stores the projects and metadata (like preferences or any other data needed by the plugins). When you run the editor, it first <a class="reference external" href="first-steps.html#run-phaser-editor-2d">opens the launcher</a>, to select the workspace folder. Then, the workbench is opened and presents all the data of the selected workspace.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/concepts/concepts-12.htm?cp=0_2_1_0">Learn more about resources in the Eclipse Help</a></p>
+<p>Usually, to develop a game you only need a project. The <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> supports references between projects but it is something that you don’t really need for <a class="reference external" href="https://phaser.io">Phaser</a> development. A common setup is to create a workspace for each game, with the main game project and maybe other projects related to the game: to test or learn some <a class="reference external" href="https://phaser.io">Phaser</a> features or develop ideas related to the game.</p>
+<p><a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> introduces the concept of <a class="reference internal" href="#active-project">active project</a>. It is a project selected by the user as the working project, and many of the UI (views, toolbars, dialogs, commands) presents only the information in the scope of that project.</p>
+<div class="section" id="resources">
+<h3>3.4.1&nbsp;&nbsp;&nbsp;Resources<a class="headerlink" href="#resources" title="Permalink to this headline">¶</a></h3>
+<p>The resources are the logical elements of the workspace, and follow this hierarchy:</p>
+<ul class="simple">
+<li>Workspace Root</li>
+<li>Projects</li>
+<li>Folders and files</li>
+</ul>
+<p>Physically, a project could be created in any location of the filesystem, but the workspace keeps a reference to it. It is a common practice to create the workspace folder in a private location, but place the projects in shared repositories.</p>
+<p>Folders and files are always logically inside the project. Usually, folders and files are physically stored in the project, but you can create links to folders and files located in any location of the filesystem. In addition to links, you can create virtual folders. Virtual folders are folders that exist only in the <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> workspace tree and have no file system location.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/concepts/virtualfolders.htm?cp=0_2_1_3">Learn more about virtual folders in the Eclipse Help</a></p>
+<p>The <strong>resources</strong> is a powerful and flexible tool you have to adapt your project to different scenarios. <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> introduced the <a class="reference internal" href="#project-view">Project view</a> to navigate and create the resources or the <a class="reference internal" href="#active-project">active project</a>, but the <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> provides more <a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/tasks/tasks-1c.htm?cp=0_3_6">advanced and general tools</a>.</p>
+</div>
+<div class="section" id="resource-properties">
+<h3>3.4.2&nbsp;&nbsp;&nbsp;Resource properties<a class="headerlink" href="#resource-properties" title="Permalink to this headline">¶</a></h3>
+<p>When you select a resource in the <a class="reference internal" href="#project-view">Project view</a>, the main properties are shown in the <a class="reference internal" href="#properties-view">Properties view</a>, together with some actions like open the resource in the <a class="reference internal" href="#terminal-view">Terminal view</a> or the OS explorer. The project resource has special properties like the Scene size and language.</p>
+<img alt="Project properties." src="_images/project-properties.png" />
+</div>
+<div class="section" id="resource-filters">
+<h3>3.4.3&nbsp;&nbsp;&nbsp;Resource filters<a class="headerlink" href="#resource-filters" title="Permalink to this headline">¶</a></h3>
+<p>When you create a project, it automatically configures two resource filters to exclude <code class="docutils literal notranslate"><span class="pre">node_modules</span></code> and <code class="docutils literal notranslate"><span class="pre">.git</span></code> folders.</p>
+<p>It is important to exclude from the project all the files that are not related directly to the game. <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> performs intensive resource analysis to compute its internal model, detects content types, makes the thumbnails and other operations. If your project has hundreds of little files (like may happens in NodeJS modules), the build process could slow down the IDE. We recommend to create your Phaser game content in a project, and the server side or other related software in another project —actually, you can consider other IDE, like <a class="reference external" href="https://code.visualstudio.com">Visual Studio Code</a>.</p>
+<p>If you include source repositories it may be worst because files could be duplicated and it will create a mess in the internal model. The best practice is to store the projects inside the repositories, not the repositories inside the projects (or just add a resource filter to exclude it).</p>
+<div class="admonition warning">
+<p class="first admonition-title">Warning</p>
+<p class="last">Don’t exclude the <code class="docutils literal notranslate"><span class="pre">.project</span></code> file of your project. It is required by the IDE and excluding it may create unexpected behaviors.</p>
+</div>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/concepts/resourcefilters.htm?cp=0_2_1_5">Learn more in the Eclipse Help about resource filters</a></p>
+<p>To manage the resource filters, open the <strong>Properties dialog</strong> of a resource. Select the folder or project and do any of these actions:</p>
+<ul class="simple">
+<li>Press <code class="docutils literal notranslate"><span class="pre">Alt+Enter</span></code>.</li>
+<li>Open the context menu (right-click) and select <em>Properties</em>.</li>
+<li>Click the <strong>All Properties</strong> button of the <strong>Resource</strong> section in the <a class="reference internal" href="#properties-view">Properties view</a>.</li>
+</ul>
+<img alt="Create resource filters in the Properties dialog." src="_images/resource-filter.png" />
+</div>
+<div class="section" id="cleaning-projects">
+<h3>3.4.4&nbsp;&nbsp;&nbsp;Cleaning projects<a class="headerlink" href="#cleaning-projects" title="Permalink to this headline">¶</a></h3>
+<p><a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> builds an internal model of many of the objects you define in the different files. When you add, delete or modify a set of resources, the project builders are executed and process the affected resources, and update the internal model. Let’s see an example:</p>
+<p>All the asset keys you define in the <a class="reference external" href="asset-pack-editor.html">pack files</a> are part of the internal model, and UI parts like the <a class="reference external" href="animations-editor.html">Animations Editor</a> and the <a class="reference external" href="scene-editor.html">Scene Editor</a> read that model to find the resources needed to render the objects. The scene files and animations files do not keep a reference to the physical images, else they store the name of the asset keys, and at render time, they look into the internal project model the asset associated to a key and get the physical image location from the asset properties. When you modify a pack file, the internal model is updated, and the editors are refreshed so they will show the new content if it is the case.</p>
+<p>If for any reason, you think the editors or views are showing outdated or wrong information, you can force to build the internal model of the project. To do this, you can open the <strong>Clean</strong> dialog in <em>Project</em> → <em>Clean…</em></p>
+<img alt="Clean project dialog." src="_images/clean-project-dialog.png" />
+<p>Also, or you can select a project in the <a class="reference internal" href="#project-view">Project view</a> and click on the <strong>Clean</strong> button of the <strong>Project</strong> section of the <a class="reference internal" href="#properties-view">Properties view</a>.</p>
+<img alt="Clean project button in the Properties view." src="_images/clean-project-button.png" />
+<p>Or just click on the <strong>Refresh</strong> button in the <a class="reference internal" href="#project-view">Project view</a> toolbar:</p>
+<img alt="Clean project button in the toolbar." src="_images/clean-project-button-toolbar.png" />
+</div>
+</div>
+<div class="section" id="resource-wizards">
+<h2>3.5&nbsp;&nbsp;&nbsp;Resource wizards<a class="headerlink" href="#resource-wizards" title="Permalink to this headline">¶</a></h2>
+<p><a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> uses wizards to create any type of resource and set the initial parameters. All these wizards share a group of parameters common to all resources, like the name, the path inside the workspace and the physical location (it may be a link). You can open the wizards in different parts of the IDE:</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/nav/0_4_4_2">Learn more about wizards in the Eclipse Help</a></p>
+<ul class="simple">
+<li>In the main menu: <em>File</em> → <em>New</em>.</li>
+<li>In the context menu of the <a class="reference external" href="#project-view">Project</a> or <a class="reference internal" href="#project-explorer-view">Project Explorer view</a>.</li>
+<li>In the <strong>New</strong> button of the <a class="reference internal" href="#main-toolbar">main toolbar</a>.</li>
+<li>In the <a class="reference external" href="#quick-access-button">Quick Access dialog</a> (search for <code class="docutils literal notranslate"><span class="pre">new</span> <span class="pre">item</span></code>).</li>
+<li>In the <a class="reference external" href="phaser-labs.html#chains-view">Chains</a> or <a class="reference external" href="phaser-labs.html#phaser-examples-view">Phaser Examples</a> views, where you can create a project with the selected example.</li>
+</ul>
+<p>Note you can group the wizards in two groups: file wizards and project wizards. <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> provides a wizard to create a game project with a basic structure, ready to start coding the game, and another wizard to create a project based on an example, that you can read and modify to learn <a class="reference external" href="https://phaser.io">Phaser</a> or <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> features.</p>
+<div class="section" id="phaser-project-wizard">
+<h3>3.5.1&nbsp;&nbsp;&nbsp;Phaser Project Wizard<a class="headerlink" href="#phaser-project-wizard" title="Permalink to this headline">¶</a></h3>
+<p>This wizard creates a project ready to start making your game. The wizard contains two pages. The first page shows the common parameters for all the projects:</p>
+<img alt="Phaser Project wizard: common parameters." src="_images/project-wizard-page-1.png" />
+<table border="1" class="docutils">
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Parameter</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td><strong>Project name</strong></td>
+<td>Should be unique in the workspace.</td>
+</tr>
+<tr class="row-odd"><td><strong>Default location</strong></td>
+<td>By default, the project is physically created inside the workspace folder, but you can choose another location.</td>
+</tr>
+<tr class="row-even"><td>Working sets</td>
+<td>You can add the project to a <a class="reference external" href="https://help.eclipse.org/2019-06/index.jsp?nav=%2F0_4_4_2">working set</a>, where you can logically group of your projects. This is a concept used by the <a class="reference internal" href="#project-explorer-view">Project Explorer view</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>The second page shows the parameters used to customize the project content. There are two groups, the <strong>Game Configuration</strong> and the <strong>Code</strong> parameters. The first group uses a subset of the <a class="reference external" href="https://photonstorm.github.io/phaser3-docs/Phaser.Types.Core.html#.GameConfig">Phaser Game Configuration</a> and are included in the code.</p>
+<img alt="Phaser Project wizard: game parameters." src="_images/project-wizard-page-2.png" />
+<table border="1" class="docutils">
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead valign="bottom">
+<tr class="row-odd"><th class="head">Parameter</th>
+<th class="head">Description</th>
+</tr>
+</thead>
+<tbody valign="top">
+<tr class="row-even"><td><strong>Width</strong> and <strong>Height</strong></td>
+<td>The width and height of the game, in pixels.</td>
+</tr>
+<tr class="row-odd"><td><strong>Type</strong></td>
+<td>Which renderer to use. <code class="docutils literal notranslate"><span class="pre">Phaser.AUTO</span></code>, <code class="docutils literal notranslate"><span class="pre">Phaser.CANVAS</span></code>, <code class="docutils literal notranslate"><span class="pre">Phaser.HEADLESS</span></code>, or <code class="docutils literal notranslate"><span class="pre">Phaser.WEBGL</span></code>. <code class="docutils literal notranslate"><span class="pre">AUTO</span></code> picks <code class="docutils literal notranslate"><span class="pre">WEBGL</span></code> if available, otherwise <code class="docutils literal notranslate"><span class="pre">CANVAS</span></code>.</td>
+</tr>
+<tr class="row-even"><td><strong>Pixel Art</strong></td>
+<td>Prevent pixel art from becoming blurred when scaled. It will remain crisp (tells the WebGL renderer to automatically create textures using a linear filter mode).</td>
+</tr>
+<tr class="row-odd"><td><strong>Physics</strong></td>
+<td>The Physics system (<code class="docutils literal notranslate"><span class="pre">NONE</span></code>, <code class="docutils literal notranslate"><span class="pre">ARCADE</span></code>, <code class="docutils literal notranslate"><span class="pre">IMPACT</span></code>, <code class="docutils literal notranslate"><span class="pre">MATTER</span></code>).</td>
+</tr>
+<tr class="row-even"><td><strong>Scale Mode</strong></td>
+<td>The scale mode as used by the Scale Manager.</td>
+</tr>
+<tr class="row-odd"><td><strong>Scale Auto Center</strong></td>
+<td>Automatically center the canvas within the parent?</td>
+</tr>
+<tr class="row-even"><td><strong>Language</strong></td>
+<td>The language to be used to code the game: JavaScript or TypeScript. In both cases, the project will be configured to be compatible with <a class="reference external" href="https://code.visualstudio.com">Visual Studio Code</a></td>
+</tr>
+</tbody>
+</table>
+<div class="section" id="project-structure">
+<h4>Project structure<a class="headerlink" href="#project-structure" title="Permalink to this headline">¶</a></h4>
+<p>The project structure is pretty similar to a static web project. It contains a <code class="docutils literal notranslate"><span class="pre">WebContent</span></code> folder with the files that are part of the game. Especially, it contains the <code class="docutils literal notranslate"><span class="pre">index.html</span></code> file. It is the root of the game.</p>
+<p>In the following table, we provide a short description of each file of the <code class="docutils literal notranslate"><span class="pre">WebContent</span></code> folder.</p>
+<table border="1" class="docutils" id="id6">
+<caption><span class="caption-text">Files common to all Phaser projects</span><a class="headerlink" href="#id6" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col width="13%" />
+<col width="87%" />
+</colgroup>
+<tbody valign="top">
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">index.html</span></code></td>
+<td>The entry point of the game. It is very basic, and loads the <code class="docutils literal notranslate"><span class="pre">main.js</span></code> file.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">main.js</span></code></td>
+<td>The <a class="reference external" href="https://phaser.io">Phaser</a> game instance is created. It starts a <code class="docutils literal notranslate"><span class="pre">Boot</span></code> scene that is part of this file too.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">jsconfig.json</span></code></td>
+<td>This is the “project” file used by the Language Server include in <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a>. If you are familiar with <a class="reference external" href="https://code.visualstudio.com">Visual Studio Code</a> you know what this file is. If you create a TypeScript project, then you will find a <code class="docutils literal notranslate"><span class="pre">tsconfig.json</span></code> file instead.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">typings/phaser.d.ts</span></code></td>
+<td>The type definitions of the <a class="reference external" href="https://phaser.io">Phaser</a> API. It is used by the Language Server in both type of projects, JavaScript and TypeScript.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">lib/phaser.js</span></code></td>
+<td>Contains the <a class="reference external" href="https://phaser.io">Phaser</a> framework. You can replace it by a newer version or a custom build. It is loaded by the <code class="docutils literal notranslate"><span class="pre">index.html</span></code> file, so you have full control to load the <a class="reference external" href="https://phaser.io">Phaser</a> runtime.</td>
+</tr>
+</tbody>
+</table>
+<table border="1" class="docutils" id="id7">
+<caption><span class="caption-text">Files created by the Phaser Project wizard:</span><a class="headerlink" href="#id7" title="Permalink to this table">¶</a></caption>
+<colgroup>
+<col width="12%" />
+<col width="88%" />
+</colgroup>
+<tbody valign="top">
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">assets/pack.json</span></code></td>
+<td>A manifest of the assets used by the game. This file is loaded in the <code class="docutils literal notranslate"><span class="pre">Boot</span></code> scene, but you are free to change it. Actually, you are free to change anything. <a class="reference external" href="asset-pack-editor.html">Learn more about the Asset Pack Editor and pack files</a>.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">assets/animations.json</span></code></td>
+<td>An empty animations file. It is included in the <code class="docutils literal notranslate"><span class="pre">pack.json</span></code> file. <a class="reference external" href="animations-editor.html">Learn more about sprite animations and the Animations editor</a>.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">assets/atlas/textures.atlas</span></code></td>
+<td>An empty texture atlas file. <a class="reference external" href="texture-packer-editor.html">Learn more about the Texture Packer Editor and atlas file</a>.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">assets/atlas/textures.json</span></code></td>
+<td>The <a class="reference external" href="https://phaser.io">Phaser</a> atlas file derived from the <code class="docutils literal notranslate"><span class="pre">texture.atlas</span></code> file —generated by the <a class="reference external" href="texture-packer-editor.html">Texture Packer Editor</a>—. It is included in the <code class="docutils literal notranslate"><span class="pre">pack.json</span></code> file.</td>
+</tr>
+<tr class="row-odd"><td><code class="docutils literal notranslate"><span class="pre">assets/scenes/Scene1.scene</span></code></td>
+<td>An empty scene file. You can add objects to this scene using the <a class="reference external" href="scene-editor.html">Scene Editor</a>.</td>
+</tr>
+<tr class="row-even"><td><code class="docutils literal notranslate"><span class="pre">assets/scenes/Scene1.js</span></code></td>
+<td>The compiled scene file. It is included in the <code class="docutils literal notranslate"><span class="pre">pack.json</span></code> file and is the thing you see when play the project.</td>
+</tr>
+</tbody>
+</table>
+<p>The other top-level folder is the <code class="docutils literal notranslate"><span class="pre">Design</span></code> folder, where you can store files related to the design process. Is very common to store there the original images used by the <a class="reference external" href="texture-packer-editor.html">Texture Packer Editor</a>, to generate the <a class="reference external" href="https://phaser.io">Phaser</a> atlas files.</p>
+</div>
+</div>
+<div class="section" id="phaser-example-project-wizard">
+<h3>3.5.2&nbsp;&nbsp;&nbsp;Phaser Example Project Wizard<a class="headerlink" href="#phaser-example-project-wizard" title="Permalink to this headline">¶</a></h3>
+<p>Learn by examples is a common practice in <a class="reference external" href="https://phaser.io">Phaser</a>. The <a class="reference external" href="https://phaser.io">Phaser</a> team spend a lot of time on creating examples that showcase certain features or concepts. In <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> we follow that practice and provide a few numbers of examples that show how you can use the different tools in the editor.</p>
+<p>In the Phaser Example Project wizard, you can select an example from <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> or from the <a class="reference external" href="https://phaser.io/examples">Phaser Official Examples</a>, and create a project.</p>
+<img alt="The Phaser Example Project." src="_images/new-example-project.png" />
+<p>This wizard can be open as any other wizard, but also from views that display the <a class="reference external" href="https://phaser.io/examples">Phaser Official Examples</a>, like the <a class="reference external" href="phaser-labs.html#chains-view">Chains</a> and the <a class="reference external" href="phaser-labs.html#phaser-examples-view">Phaser Examples</a> view.</p>
+</div>
+</div>
+<div class="section" id="import-and-export-wizards">
+<h2>3.6&nbsp;&nbsp;&nbsp;Import and Export wizards<a class="headerlink" href="#import-and-export-wizards" title="Permalink to this headline">¶</a></h2>
+<p>The Import wizards are very useful, especially the one to import projects into the workspace. The workspace use to be private, local, and the projects are often shared in SCM systems or any other place, and then imported into the workspace. You can zip a project and publish it in your blog, in a tutorial article.</p>
+<p>When you import a project, you have the option to create a copy in the workspace or link the project in the workspace. You have to be careful, because if the project is part of a source repository (like a Git repository) and you copy it in the workspace, then the changes are not part of the repository, in that case, the correct is to import a link to the project.</p>
+<p>To open the import wizard click on <em>File</em> → <em>Import…</em>. The dialog shows the elements you can import, in the case of the projects, select the <strong>Existing Projects into the Workspace</strong>. Note another useful element you can import are preferences. <a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/reference/ref-70.htm?cp=0_4_4_2_4">Learn more about the import wizards in the Eclipse Help</a>.</p>
+<img alt="Import wizard." src="_images/import-wizard.png" />
+<p>The export wizard is similar to the import wizard. Open it on the menu <em>File</em> → <em>Export…</em>. It opens a dialog with the elements you can export, for example, the preferences.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/reference/ref-71.htm?cp=0_4_4_2_5">Learn more about the export wizard in the Eclipse Help</a></p>
+</div>
+<div class="section" id="preferences">
+<h2>3.7&nbsp;&nbsp;&nbsp;Preferences<a class="headerlink" href="#preferences" title="Permalink to this headline">¶</a></h2>
+<p>Almost every customization you can do in the IDE is via the Preferences. The preferences are stored in the workspace and you can <a class="reference external" href="#import-and-export-wizards">import or export</a> them, or part of them. You can open the <strong>Preferences Dialog</strong> in the menu <em>Window</em> → <em>Preferences</em>.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/reference/ref-72.htm?cp=0_4_1">Learn more about Preferences in the Eclipse Help</a></p>
+<div class="section" id="themes">
+<h3>3.7.1&nbsp;&nbsp;&nbsp;Themes<a class="headerlink" href="#themes" title="Permalink to this headline">¶</a></h3>
+<p>The UI and editors themes is a subject where many of you have a very personal preference. <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> provides a default light theme in addition to those provided by the <a class="reference external" href="https://eclipse.org">Eclipse IDE</a>. You can change the theme in <em>General</em> → <em>Appearance</em>.</p>
+<img alt="The theme preferences." src="_images/preferences-theme.png" />
+<p>You can even disable theming, and the editor will look more like a native application (it requires a restart).</p>
+</div>
+<div class="section" id="key-bindings">
+<h3>3.7.2&nbsp;&nbsp;&nbsp;Key Bindings<a class="headerlink" href="#key-bindings" title="Permalink to this headline">¶</a></h3>
+<p>Commands key bindings is a powerful tool in <a class="reference external" href="https://eclipse.org">Eclipse IDE</a>. You can assign keys to a command in the <em>General</em> → <em>Keys</em> preferences.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/concepts/accessibility/keyboardshortcuts.htm?cp=0_4_1_33">Learn more about keys preferences in the Eclipse Help</a></p>
+<img alt="Keys preferences." src="_images/keys-preferences.png" />
+</div>
+<div class="section" id="phaser-editor-preferences">
+<h3>3.7.3&nbsp;&nbsp;&nbsp;Phaser Editor preferences<a class="headerlink" href="#phaser-editor-preferences" title="Permalink to this headline">¶</a></h3>
+<p>The <strong>Phaser Editor</strong> category in the <strong>Preferences Dialog</strong> provides the settings related to the specific tools introduced by <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a>:</p>
+</div>
+<div class="section" id="external-code-editor-preferences">
+<h3>3.7.4&nbsp;&nbsp;&nbsp;External Code Editor preferences<a class="headerlink" href="#external-code-editor-preferences" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div>Configures the <a class="reference external" href="code-editors.html#integration-with-external-editors">external code editor</a>.</div></blockquote>
+</div>
+<div class="section" id="optimize-png-preferences">
+<h3>3.7.5&nbsp;&nbsp;&nbsp;Optimize PNG preferences<a class="headerlink" href="#optimize-png-preferences" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div>Configures the <a class="reference external" href="misc.html#optimize-png-images">PNG images optimizer</a>.</div></blockquote>
+</div>
+<div class="section" id="preview-preferences">
+<h3>3.7.6&nbsp;&nbsp;&nbsp;Preview preferences<a class="headerlink" href="#preview-preferences" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>Configures how images and other visual resources are shown in the IDE.</p>
+<img alt="The Preview settings." src="_images/preferences-preview.png" />
+<p>Note there are other two subcategories, <strong>Spritesheet</strong>, and <strong>Tilemap</strong>.</p>
+</div></blockquote>
+</div>
+<div class="section" id="project-preferences">
+<h3>3.7.7&nbsp;&nbsp;&nbsp;Project preferences<a class="headerlink" href="#project-preferences" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>Some default values for every project in the workspace. When you open a <a class="reference internal" href="#phaser-project-wizard">Phaser Project Wizard</a>, it will use these default values. The same when you open a <a class="reference external" href="scene-editor.html#create-new-scene-file">Scene File Wizard</a>.</p>
+<img alt="The default project settings." src="_images/preferences-project.png" />
+</div></blockquote>
+</div>
+<div class="section" id="scene-editor-preferences">
+<h3>3.7.8&nbsp;&nbsp;&nbsp;Scene Editor preferences<a class="headerlink" href="#scene-editor-preferences" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div>Configures <a class="reference external" href="scene-editor.html#scene-editor-preferences">the Scene Editor preferences</a>.</div></blockquote>
+</div>
+<div class="section" id="webview-preferences">
+<h3>3.7.9&nbsp;&nbsp;&nbsp;WebView preferences<a class="headerlink" href="#webview-preferences" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>There are a couple of components that use a WebView or embedded browser. <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> provides two WebView implementations:</p>
+<ul class="simple">
+<li>Platform dependent browser.</li>
+<li>Chromium browser.</li>
+</ul>
+<p>In this preferences page, you can select the WebView implementation to be used. The Chromium browser is very experimental, we just recommend it in Windows systems, if the system browser does not fit your needs.</p>
+<img alt="Default embedded browser settings." src="_images/preferences-webview.png" />
+</div></blockquote>
+</div>
+</div>
+<div class="section" id="main-toolbar">
+<h2>3.8&nbsp;&nbsp;&nbsp;Main toolbar<a class="headerlink" href="#main-toolbar" title="Permalink to this headline">¶</a></h2>
+<p>The main toolbar provides buttons for common actions.</p>
+<img alt="The main toolbar." src="_images/main-toolbar.png" />
+<ol class="arabic simple">
+<li><a class="reference internal" href="#home-button">Home button</a></li>
+<li><a class="reference internal" href="#new-button">New button</a></li>
+<li><a class="reference internal" href="#play-button">Play button</a></li>
+<li><a class="reference internal" href="#toolbar-editor-area">Toolbar editor area</a></li>
+<li><a class="reference internal" href="#quick-access-button">Quick Access button</a></li>
+<li><a class="reference internal" href="#add-view-button">Add view button</a></li>
+<li><a class="reference internal" href="#reset-perspective-button">Reset perspective button</a></li>
+<li><a class="reference internal" href="#open-perspective-button">Open perspective button</a></li>
+</ol>
+<div class="section" id="home-button">
+<h3>3.8.1&nbsp;&nbsp;&nbsp;Home button<a class="headerlink" href="#home-button" title="Permalink to this headline">¶</a></h3>
+<p>Click on this button to switch to the <a class="reference internal" href="#start-perspective">Start perspective</a>. If your intention is to open another project, you can right-click on the button and select it.</p>
+<p>You can open the same dialog with the keys <code class="docutils literal notranslate"><span class="pre">Ctrl+Alt+P</span></code>, or searching in the <a class="reference external" href="#quick-access-button">Quick Access dialog</a> for <code class="docutils literal notranslate"><span class="pre">open</span> <span class="pre">project</span> <span class="pre">dialog</span></code>.</p>
+<img alt="Home button launches Open project dialog." src="_images/home-button-open-project.png" />
+</div>
+<div class="section" id="new-button">
+<h3>3.8.2&nbsp;&nbsp;&nbsp;New button<a class="headerlink" href="#new-button" title="Permalink to this headline">¶</a></h3>
+<p>This button shows a list of the most common wizards to create new resources.</p>
+<img alt="New button opens the resource wizards." src="_images/new-button.png" />
+</div>
+<div class="section" id="play-button">
+<h3>3.8.3&nbsp;&nbsp;&nbsp;Play button<a class="headerlink" href="#play-button" title="Permalink to this headline">¶</a></h3>
+<p>This button launches the <a class="reference external" href="misc.html#built-in-web-server">local web server</a> and the system browser and points to the <code class="docutils literal notranslate"><span class="pre">WebContent</span></code> of the project. In other words, it runs the game.</p>
+<p>Other ways to run the game is pressing the keys <code class="docutils literal notranslate"><span class="pre">Ctrl+Alt+F5</span></code> or searching in the <a class="reference external" href="#quick-access-button">Quick Access dialog</a> for <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">phaser</span> <span class="pre">project</span></code>.</p>
+<p>You can configure the system browser in the <a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/reference/ref-42.htm?cp=0_4_1_53">Web Browser preferences</a>.</p>
+</div>
+<div class="section" id="toolbar-editor-area">
+<h3>3.8.4&nbsp;&nbsp;&nbsp;Toolbar editor area<a class="headerlink" href="#toolbar-editor-area" title="Permalink to this headline">¶</a></h3>
+<p>The center area of the toolbar is reserved for the active editor. The active editor can contribute its own buttons, with actions that affect only the editor. For example, the <a class="reference external" href="scene-editor.html">Scene Editor</a> provides buttons to select a transformation tool, or a button to add a new object. The <a class="reference external" href="animations-editor.html">Animations Editor</a> provides the buttons for the playback of the animations.</p>
+</div>
+<div class="section" id="quick-access-button">
+<h3>3.8.5&nbsp;&nbsp;&nbsp;Quick Access button<a class="headerlink" href="#quick-access-button" title="Permalink to this headline">¶</a></h3>
+<p>This button opens the <strong>Quick Access dialog</strong>, where you can search for editors, views, perspectives, commands, menus, wizards, preference pages, and other sources that can be contributed by third-party plugins.</p>
+<p>You can open this dialog with the keys <code class="docutils literal notranslate"><span class="pre">Ctrl+3</span></code>.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/concepts/accessibility/navigation.htm?cp=0_2_12_0">Learn more in the Eclipse Help about Navigating the user interface using the keyboard</a></p>
+<img alt="_images/quick-access-dialog.png" src="_images/quick-access-dialog.png" />
+</div>
+<div class="section" id="add-view-button">
+<h3>3.8.6&nbsp;&nbsp;&nbsp;Add view button<a class="headerlink" href="#add-view-button" title="Permalink to this headline">¶</a></h3>
+<p>This button launches the <strong>Show View</strong> dialog. Alternatives to the button is the <em>Window</em> → <em>Show View</em> menu and the keys <code class="docutils literal notranslate"><span class="pre">Alt+Shift+Q,</span> <span class="pre">Q</span></code>.</p>
+<img alt="Launches the Show View dialog." src="_images/open-view-dialog.png" />
+</div>
+<div class="section" id="reset-perspective-button">
+<h3>3.8.7&nbsp;&nbsp;&nbsp;Reset perspective button<a class="headerlink" href="#reset-perspective-button" title="Permalink to this headline">¶</a></h3>
+<p>It resets the current <a class="reference external" href="#perspectives">perspective</a> to the default layout. You can click on <em>Window</em> → <em>Perspective</em> → <em>Reset Perspective…</em> too.</p>
+</div>
+<div class="section" id="open-perspective-button">
+<h3>3.8.8&nbsp;&nbsp;&nbsp;Open perspective button<a class="headerlink" href="#open-perspective-button" title="Permalink to this headline">¶</a></h3>
+<p>It shows a menu with the most used perspectives, so you can open one of them. The <strong>Other</strong> option launches the <strong>Open Perspective</strong> dialog. Also, there is the menu option <em>Window</em> → <em>Perspective</em> → <em>Open Perspective</em>.</p>
+<img alt="Open perspective toolbar's button." src="_images/open-perspective-button.png" />
+</div>
+</div>
+<div class="section" id="properties-view">
+<h2>3.9&nbsp;&nbsp;&nbsp;Properties view<a class="headerlink" href="#properties-view" title="Permalink to this headline">¶</a></h2>
+<p>The Properties view is an important <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> part. It is like the Inspector view in other visual development tools. It shows the properties of the selected elements of the active part of the workbench. When you select something in an editor or a view, if it provides properties adapters, then the selection properties are shown in the Properties view.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/reference/ref-29.htm?cp=0_4_4_1_6">Learn more in the Eclipse Help about the Properties view</a></p>
+<img alt="Properties view." src="_images/properties-view.png" />
+<p>This view can play a role of information or editor. In the image above, the Properties show the information of the animation <code class="docutils literal notranslate"><span class="pre">acorn</span></code> selected in the <a class="reference internal" href="#blocks-view">Blocks view</a>. However, if you select the same animation in the <a class="reference external" href="animations-editor.html">Animations Editor</a>, the Properties view shows text editors for the animation attributes.</p>
+<img alt="The Properties view as fields editor." src="_images/properties-view-edit.png" />
+<p>By default, the Properties view shows the content of the workbench’s selection, if the selection changes, the content changes, but you can pin the current selection. And you can create a new Properties window, which is great when you want to pin certain information but want to see the properties of other objects.</p>
+<img alt="Properties view menu (pin to selection)." src="_images/properties-view-menu.png" />
+</div>
+<div class="section" id="outline-view">
+<h2>3.10&nbsp;&nbsp;&nbsp;Outline view<a class="headerlink" href="#outline-view" title="Permalink to this headline">¶</a></h2>
+<p>The Outline view is a general view to display hierarchical information. It is provided by the <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> and used widely by the <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> specific editors. When an editor is activated, the Outline view connects with it and display the editor content with certain structure (often as a tree or a list).</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/concepts/coutline.htm?cp=0_2_4_6">Learn more in the Eclipse Help about the Outline view</a></p>
+<p>This connection with the active editor also includes the selection. Both shares the same selection, that is updated when it is changed in one of the two places.</p>
+<p>It is very common that the Outline view shows the name of the elements, so you can perform a content filtering by name. In graphical editors, the element icons may reflect the real appearance of the element and it can be zoomed in/out (just hold one of the keys <code class="docutils literal notranslate"><span class="pre">Alt</span></code>, <code class="docutils literal notranslate"><span class="pre">Ctrl</span></code> or <code class="docutils literal notranslate"><span class="pre">Shift</span></code> and scroll the mouse wheel).</p>
+<img alt="The Outline view of the Animations Editor." src="_images/outline-view-animations-editor.png" />
+</div>
+<div class="section" id="blocks-view">
+<h2>3.11&nbsp;&nbsp;&nbsp;Blocks view<a class="headerlink" href="#blocks-view" title="Permalink to this headline">¶</a></h2>
+<p>This view is a recent concept in <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a>. Its purpose is to provide, in a visual and clean way,  the different building blocks needed to create the objects in the active editor. So you can drag a block and drop it on the editor.</p>
+<p>When an editor is activated, the <strong>Blocks view</strong> request to it all the elements (blocks) that can be used to create the objects in the editor. Not all the editors adapt to the <strong>Blocks view</strong>. Actually, at this moment only two editors provide building blocks: the <a class="reference external" href="scene-editor.html#building-blocks">Scene Editor blocks</a> and the <a class="reference external" href="animations-editor.html#building-blocks">Animations Editor blocks</a>.</p>
+<p>The content in the <strong>Blocks view</strong> could be nested. It can show <strong>terminal</strong> and <strong>no-terminal</strong> elements. In the next image, it shows the blocks of a <a class="reference external" href="scene-editor.html">Scene Editor</a>, note the texture atlas <code class="docutils literal notranslate"><span class="pre">atlas-props</span></code> <strong>no-terminal</strong> block can be expanded/collapsed and shows the atlas frames.</p>
+<img alt="Blocks view." src="_images/blocks-view.png" />
+<p>Blocks can be painted with a solid background. Its color depends on the active editor interests, but usually, the same color is assigned to blocks of the same “type”.</p>
+<div class="section" id="other-blocks-view-features">
+<h3>3.11.1&nbsp;&nbsp;&nbsp;Other Blocks view features<a class="headerlink" href="#other-blocks-view-features" title="Permalink to this headline">¶</a></h3>
+<p>Other key aspects of this view are:</p>
+<ul class="simple">
+<li>You can perform a quick search for the element names.</li>
+<li>It is zoomable: hold one of the keys <code class="docutils literal notranslate"><span class="pre">Alt</span></code>, <code class="docutils literal notranslate"><span class="pre">Ctrl</span></code> or <code class="docutils literal notranslate"><span class="pre">Shift</span></code> and scroll the mouse wheel.</li>
+</ul>
+</div>
+</div>
+<div class="section" id="active-project">
+<h2>3.12&nbsp;&nbsp;&nbsp;Active project<a class="headerlink" href="#active-project" title="Permalink to this headline">¶</a></h2>
+<p>To simplify the workflow, <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> uses the concept of <strong>active project</strong>. The idea is to put some of the UI elements in the scope of that project.</p>
+<ul class="simple">
+<li><a class="reference external" href="#project-view">Project</a> and <a class="reference external" href="#assets-view">Assets</a> views: only show the content of the active project.</li>
+<li>The <strong>New</strong> button of the <a class="reference internal" href="#main-toolbar">main toolbar</a>: the resources are created in the active project.</li>
+<li>The <strong>Play</strong> button of the <a class="reference internal" href="#main-toolbar">main toolbar</a>: it opens the active project in the browser.</li>
+</ul>
+<p>You can activate any project at any time. There different ways to do this:</p>
+<ul>
+<li><p class="first">When you create a new project, it is set as the active project.</p>
+</li>
+<li><p class="first">In the <strong>Home</strong> button of the <a class="reference internal" href="#main-toolbar">main toolbar</a>, right click and select the active project.</p>
+<img alt="Dialog to change the active project." src="_images/open-project-dialog.png" />
+</li>
+<li><p class="first">In the <a class="reference external" href="#start-perspective">Start</a> view, click on a project link.</p>
+<img alt="Start perspective open project links." src="_images/start-project-links.png" />
+</li>
+</ul>
+<p>However the common is to work on a single project at the same time, you may create other projects and open the files in editors. To reduce the confusion, <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> shows the name of the project in the editor’s tab if the file belongs to a non-active project.</p>
+<img alt="Editor tab shows the name of the project if the file does not belong to the active project." src="_images/editor-tab-project-name.png" />
+</div>
+<div class="section" id="assets-view">
+<h2>3.13&nbsp;&nbsp;&nbsp;Assets view<a class="headerlink" href="#assets-view" title="Permalink to this headline">¶</a></h2>
+<p>This view displays files of the <a class="reference internal" href="#active-project">active project</a> related to the process of create the scenes. It keeps these assets organized so you have direct access to them. In case of the <a class="reference external" href="asset-pack-editor.html">pack files</a>, it shows all the keys defined in the files, and you can drag and drop them into the editors.</p>
+<p>Some key aspects of this view:</p>
+<ul class="simple">
+<li>It shows the content of the <a class="reference internal" href="#active-project">active project</a>.</li>
+<li>You can do a quick search on the element names.</li>
+<li>It is zoomable: hold one of the keys <code class="docutils literal notranslate"><span class="pre">Alt</span></code>, <code class="docutils literal notranslate"><span class="pre">Ctrl</span></code> or <code class="docutils literal notranslate"><span class="pre">Shift</span></code> and scroll the mouse wheel.</li>
+<li>You can drag the pack keys and drop them in editors like the <a class="reference external" href="scene-editor.html">Scene Editor</a> and the <a class="reference external" href="animations-editor.html">Animations Editor</a>.</li>
+</ul>
+<img alt="The Assets view." src="_images/assets-view.png" />
+</div>
+<div class="section" id="project-view">
+<h2>3.14&nbsp;&nbsp;&nbsp;Project view<a class="headerlink" href="#project-view" title="Permalink to this headline">¶</a></h2>
+<p>This view shows the <a class="reference internal" href="#active-project">active project</a> content and provides common resource operations. There are a couple of features that make this view friendly with game development and a better alternative than the other resource navigation views provided by <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> (<a class="reference internal" href="#project-explorer-view">Project Explorer view</a> and <strong>Navigator</strong>).</p>
+<div class="section" id="quick-resource-search">
+<h3>3.14.1&nbsp;&nbsp;&nbsp;Quick resource search<a class="headerlink" href="#quick-resource-search" title="Permalink to this headline">¶</a></h3>
+<p>You can perform a quick search for the resources name.</p>
+<img alt="Project view filtering." src="_images/project-view-search.png" />
+</div>
+<div class="section" id="in-line-preview-of-files">
+<h3>3.14.2&nbsp;&nbsp;&nbsp;In-line preview of files<a class="headerlink" href="#in-line-preview-of-files" title="Permalink to this headline">¶</a></h3>
+<p>Many of the files with visual content are in-line previewed. It is the case of images, sounds, and scenes.</p>
+<div class="admonition hint">
+<p class="first admonition-title">Hint</p>
+<p class="last">Some preview images (like scenes) are created by incremental builders. If there is a missing or out-dated image, you can <a class="reference external" href="#cleaning-projects">re-build the whole project internal state</a>.</p>
+</div>
+<img alt="Inline preview of files." src="_images/project-view-inline-preview.png" />
+</div>
+<div class="section" id="zooming">
+<h3>3.14.3&nbsp;&nbsp;&nbsp;Zooming<a class="headerlink" href="#zooming" title="Permalink to this headline">¶</a></h3>
+<p>As many other UI in the IDE, you can zoom-in/out the <strong>Project view</strong> images. Hold any of these keys: <code class="docutils literal notranslate"><span class="pre">Alt</span></code>, <code class="docutils literal notranslate"><span class="pre">Ctrl</span></code> or <code class="docutils literal notranslate"><span class="pre">Shift</span></code> and scroll the mouse wheel.</p>
+<img alt="_images/project-view-zooming.png" src="_images/project-view-zooming.png" />
+</div>
+<div class="section" id="properties-support">
+<h3>3.14.4&nbsp;&nbsp;&nbsp;Properties support<a class="headerlink" href="#properties-support" title="Permalink to this headline">¶</a></h3>
+<p>The <strong>Project</strong> view contributes information and actions to the <a class="reference internal" href="#properties-view">Properties view</a>.</p>
+<img alt="Properties of a resource selected in the Project view." src="_images/project-view-resource-properties.png" />
+<ol class="arabic simple">
+<li>A button to locate the resource in your OS and a button to open the <a class="reference internal" href="#terminal-view">Terminal view</a> in the directory of the resource.</li>
+<li>Open the <strong>Properties dialog</strong> provided by <a class="reference external" href="https://eclipse.org">Eclipse IDE</a>. It shows additional properties like encoding and <a class="reference internal" href="#resource-filters">resource filters</a>.</li>
+<li>Some graphical files are previewed (media and scene files).</li>
+</ol>
+</div>
+<div class="section" id="context-menu">
+<h3>3.14.5&nbsp;&nbsp;&nbsp;Context menu<a class="headerlink" href="#context-menu" title="Permalink to this headline">¶</a></h3>
+<p>The context menu of the <strong>Project view</strong> provides a few options if you compare it with the <cite>Project Explorer view</cite>, however, it covers the most common operations.</p>
+<ul class="simple">
+<li>Open a file with another editor.</li>
+<li>Create a new resource.</li>
+<li>Remove, move, rename and delete resources.</li>
+<li>Open the <strong>Properties dialog</strong>.</li>
+</ul>
+<img alt="Context menu of the project view." src="_images/project-view-context-menu.png" />
+</div>
+</div>
+<div class="section" id="project-explorer-view">
+<h2>3.15&nbsp;&nbsp;&nbsp;Project Explorer view<a class="headerlink" href="#project-explorer-view" title="Permalink to this headline">¶</a></h2>
+<p>This view is the default project navigator provided by <a class="reference external" href="https://eclipse.org">Eclipse IDE</a>. All third-party plugins, like the <a class="reference external" href="#git-perspective">Git tooling</a>, is integrated with it. If you experience any issue with the <a class="reference internal" href="#project-view">Project view</a>, you can open the <strong>Project Explorer</strong> and complete the task.</p>
+<p>In the previous version of <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a>, we used this view to navigate the resources, but it is not as friendly for game development as we wish. Eventually, we should implement many of the features provided by this view in the <a class="reference internal" href="#project-view">Project view</a> and short the gap.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/reference/ref-27.htm?cp=0_4_4_1_4">Learn more in the Eclipse Help about the Project Explorer view</a></p>
+</div>
+<div class="section" id="terminal-view">
+<h2>3.16&nbsp;&nbsp;&nbsp;Terminal view<a class="headerlink" href="#terminal-view" title="Permalink to this headline">¶</a></h2>
+<p>This is a terminal implementation provided by the <a class="reference external" href="https://eclipse.org">Eclipse IDE</a>. It could be especially useful for TypeScript projects.</p>
+<p>You can open the <strong>Terminal view</strong> with the <a class="reference external" href="#add-view-button">Show View dialog</a> or with the <a class="reference external" href="#properties-support">Terminal button of the Properties of a resource</a>.</p>
+<p><a class="reference external" href="https://marketplace.eclipse.org/content/tm-terminal">Visit the Terminal TM plugin in the Eclipse Marketplace</a></p>
+<img alt="Open Terminal view with Properties button." src="_images/terminal-open-in-properties.png" />
+</div>
+<div class="section" id="perspectives-overview">
+<h2>3.17&nbsp;&nbsp;&nbsp;Perspectives overview<a class="headerlink" href="#perspectives-overview" title="Permalink to this headline">¶</a></h2>
+<p>In this section, we present the most common perspectives provided by <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a>.</p>
+<div class="section" id="start-perspective">
+<h3>3.17.1&nbsp;&nbsp;&nbsp;Start perspective<a class="headerlink" href="#start-perspective" title="Permalink to this headline">¶</a></h3>
+<p>This is the initial perspective. It is shown when the workbench starts in a clean workspace and it provides some useful links:</p>
+<ol class="arabic simple">
+<li>Links to <a class="reference external" href="#phaser-project-wizard">create new projects</a>.</li>
+<li>Links to <a class="reference external" href="#active-project">open a project</a>. The project name with a bold font is the one is <a class="reference external" href="#active-project">active</a>.</li>
+<li>Links to the social accounts of <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a>.</li>
+<li>Links to the latest news from the <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> website.</li>
+</ol>
+<img alt="Start perspective." src="_images/start-perspective1.png" />
+</div>
+<div class="section" id="scene-perspective">
+<h3>3.17.2&nbsp;&nbsp;&nbsp;Scene perspective<a class="headerlink" href="#scene-perspective" title="Permalink to this headline">¶</a></h3>
+<p>This perspective is focused on design the scenes and other related files, like the <a class="reference external" href="texture-packer-editor.html">texture atlas files</a>, <a class="reference external" href="asset-pack-editor.html">pack files</a> and <a class="reference external" href="animations-editor.html">animations files</a>.</p>
+<p>It includes the views: <a class="reference internal" href="#outline-view">Outline view</a>, <a class="reference internal" href="#properties-view">Properties view</a>, <a class="reference internal" href="#project-view">Project view</a>, <a class="reference internal" href="#assets-view">Assets view</a> and <a class="reference internal" href="#blocks-view">Blocks view</a>.</p>
+<img alt="Scene perspective." src="_images/perspective-scene.png" />
+</div>
+<div class="section" id="code-perspective">
+<h3>3.17.3&nbsp;&nbsp;&nbsp;Code perspective<a class="headerlink" href="#code-perspective" title="Permalink to this headline">¶</a></h3>
+<p>Dedicated to JavaScript/TypeScript coding, this perspective provides the views <a class="reference internal" href="#project-view">Project view</a>, <a class="reference internal" href="#assets-view">Assets view</a>, <a class="reference external" href="phaser-labs.html#phaser-chains-view">Phaser Chains</a>, <a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/concepts/cprbview.htm?cp=0_2_4_5">Problems view</a>, <a class="reference internal" href="#terminal-view">Terminal view</a>, <a class="reference external" href="phaser-labs.html#jsdoc-view">Jsdoc view</a>, and <a class="reference internal" href="#properties-view">Properties view</a>.</p>
+<img alt="Code perspective." src="_images/code-perspective.png" />
+</div>
+<div class="section" id="git-perspective">
+<h3>3.17.4&nbsp;&nbsp;&nbsp;Git perspective<a class="headerlink" href="#git-perspective" title="Permalink to this headline">¶</a></h3>
+<p>The <a class="reference external" href="https://www.eclipse.org/egit/">Eclipse Git</a> plugin provides this perspective to manage your Git repositories.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.egit.doc/help/EGit/User_Guide/User-Guide.html?cp=2">Learn more in the Eclipse Help about the Eclipse Git tools</a></p>
+<img alt="Git perspective." src="_images/git-perspective.png" />
+</div>
+</div>
+<div class="section" id="automatic-updates">
+<h2>3.18&nbsp;&nbsp;&nbsp;Automatic updates<a class="headerlink" href="#automatic-updates" title="Permalink to this headline">¶</a></h2>
+<p><a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> checks for updates at the startup, but you can force an update check in the menu option <em>Help</em> → <em>Check for Updates</em>.</p>
+<p>The updates are incremental (only modified/new plugins are downloaded), and it may be faster than download the whole editor from the website, especially if the update does not include a new Phaser version —that may contain new examples and assets— or a new <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> version (approximately every four months).</p>
+<p>You can disable the automatic update in the <a class="reference internal" href="#preferences">preferences</a> page <em>Install/Update</em> → <em>Automatic Updates</em>.</p>
+<p><a class="reference external" href="https://help.eclipse.org/2019-06/topic/org.eclipse.platform.doc.user/tasks/tasks-129.htm?cp=0_3_17">Learn more in the Eclipse Help about updating and installing software</a></p>
+<div class="section" id="phaser-version-update">
+<h3>3.18.1&nbsp;&nbsp;&nbsp;Phaser version update<a class="headerlink" href="#phaser-version-update" title="Permalink to this headline">¶</a></h3>
+<p>The editor always provides the latest <a class="reference external" href="https://phaser.io">Phaser</a> version. If the <a class="reference external" href="https://photonstorm.com">Phaser developers</a> release a new version of <a class="reference external" href="https://phaser.io">Phaser</a>, we release a new version of <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> —the editor files could take around a week to be ready—, with the latest <a class="reference external" href="https://phaser.io">Phaser</a> release.</p>
+<p>This means, all the tools that consume the <a class="reference external" href="https://phaser.io">Phaser</a> resources display always an updated information. However, your project <a class="reference external" href="https://phaser.io">Phaser</a> runtime is not updated. By default, <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> copies the <code class="docutils literal notranslate"><span class="pre">phaser.js</span></code> runtime in the <code class="docutils literal notranslate"><span class="pre">WebContent/lib</span></code> folder, and it is never updated automatically. If you wish to update your game to the latest <a class="reference external" href="https://phaser.io">Phaser</a> you should do it manually, by replacing the <code class="docutils literal notranslate"><span class="pre">phaser.js</span></code> file (or your custom <a class="reference external" href="https://phaser.io">Phaser</a> build) with the desired version.</p>
+</div>
+<div class="section" id="possible-issues">
+<h3>3.18.2&nbsp;&nbsp;&nbsp;Possible issues<a class="headerlink" href="#possible-issues" title="Permalink to this headline">¶</a></h3>
+<p>The updating is a complex operation, especially when it includes a new <a class="reference external" href="https://eclipse.org">Eclipse IDE</a> version. If the IDE does not start, execute the <code class="docutils literal notranslate"><span class="pre">Debug.bat</span></code> script ( or <code class="docutils literal notranslate"><span class="pre">Debug.sh</span></code> in the other platforms), to clean the plugins cache and other metadata and fix possible incompatibilities.</p>
+<p>Sometimes, an update includes new data, new views or new perspectives, that are not present in the workspace you are working on. In that case, if you experience any issue, you can <a class="reference external" href="first-steps.html#run-phaser-editor-2d">start with a new workspace</a> and <a class="reference external" href="#import-and-export-wizards">import</a> the projects.</p>
+</div>
+</div>
+<div class="section" id="help-system">
+<h2>3.19&nbsp;&nbsp;&nbsp;Help System<a class="headerlink" href="#help-system" title="Permalink to this headline">¶</a></h2>
+<p>The <a class="reference external" href="https://phasereditor2d.com">Phaser Editor 2D</a> installation includes this help and the workbench help (provided by <a class="reference external" href="https://eclipse.org">Eclipse IDE</a>). Many tools only provide online help, but this is an integrated environment, and the help is part of that integration. Eventually, we should integrate all the Phaser related views and editors with the help, providing contextual assistance.</p>
+<p><a class="reference external" href="https://help.eclipse.com/topic/org.eclipse.platform.doc.user/tasks/help.xhtml?cp=0_3_15">Learn more in the Eclipse Help about the Help System</a></p>
+</div>
+</div>
+
+
+           </div>
+           <div class="articleComments">
+            
+           </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="texture-packer-editor.html" class="btn btn-neutral float-right" title="4   Texture Packer Editor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right"></span></a>
+      
+      
+        <a href="first-steps.html" class="btn btn-neutral" title="2   First Steps" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>
+        &copy; Copyright 2016-2020, Arian Fornaris.
+
+    </p>
+  </div> 
+
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+  
+
+
+  
+
+    <script type="text/javascript">
+        var DOCUMENTATION_OPTIONS = {
+            URL_ROOT:'./',
+            VERSION:'2.1.7',
+            COLLAPSE_INDEX:false,
+            FILE_SUFFIX:'.html',
+            HAS_SOURCE:  true,
+            SOURCELINK_SUFFIX: '.txt'
+        };
+    </script>
+      <script type="text/javascript" src="_static/jquery.js"></script>
+      <script type="text/javascript" src="_static/underscore.js"></script>
+      <script type="text/javascript" src="_static/doctools.js"></script>
+      <script type="text/javascript" src="_static/language_data.js"></script>
+
+  
+
+  
+  
+    <script type="text/javascript" src="_static/js/theme.js"></script>
+  
+
+  
+  
+  <script type="text/javascript">
+      jQuery(function () {
+          SphinxRtdTheme.StickyNav.enable();
+      });
+  </script>
+   
+</body>
+</html>
